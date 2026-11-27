@@ -1,86 +1,79 @@
 ---
 import AgentLogo from './AgentLogo.astro';
-import { translations } from '../i18n/translations';
+import CopySnippet from './CopySnippet.astro';
+import { translations, type Language } from '../i18n/translations';
 import { agentsByLang } from '../data/omnispec';
 
-const t = translations.es;
+const lang: Language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = translations[lang];
 const agentIds = ['antigravity', 'claude', 'cursor', 'codex', 'copilot', 'opencode', 'kilo', 'gemini', 'generic'] as const;
-const initialAgent = agentsByLang.es.antigravity;
+const initialAgent = agentsByLang[lang].antigravity;
 ---
 <section class="section-band" id="empezar" data-agents={JSON.stringify(agentsByLang)}>
-  <div class="page-shell space-y-10">
+  <div class="page-shell space-y-8">
     <div class="space-y-3">
       <h2 class="section-title" data-i18n="agents.title">{t['agents.title']}</h2>
       <p class="lead-copy" data-i18n="agents.lead">{t['agents.lead']}</p>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-3">
-      <article class="rounded-lg border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-5 space-y-2">
-        <h3 class="text-base font-semibold" data-i18n="agents.step1.title">{t['agents.step1.title']}</h3>
-        <p class="small-note" data-i18n="agents.step1.body">{t['agents.step1.body']}</p>
-      </article>
-      <article class="rounded-lg border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-5 space-y-2">
-        <h3 class="text-base font-semibold" data-i18n="agents.step2.title">{t['agents.step2.title']}</h3>
-        <p class="small-note" data-i18n="agents.step2.body">{t['agents.step2.body']}</p>
-      </article>
-      <article class="rounded-lg border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-5 space-y-2">
-        <h3 class="text-base font-semibold" data-i18n="agents.step3.title">{t['agents.step3.title']}</h3>
-        <p class="small-note" data-i18n="agents.step3.body">{t['agents.step3.body']}</p>
-      </article>
-    </div>
-
-    <div class="space-y-4">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.selector.label">
-        {t['agents.selector.label']}
-      </p>
-      <div class="flex flex-wrap gap-2" role="group" aria-label={t['agents.selector.label']} data-i18n-aria="agents.selector.label">
-        {agentIds.map((id) => (
-          <button
-            type="button"
-            class="o-pill"
-            data-agent-btn={id}
-            aria-pressed={id === 'antigravity' ? 'true' : 'false'}
-          >
-            <AgentLogo agent={id} size={18} />
-            <span data-agent-btn-label={id}>{agentsByLang.es[id].name}</span>
-          </button>
-        ))}
+    <div class="agent-workbench">
+      <div class="agent-rail">
+        <p class="agent-rail-label" data-i18n="agents.selector.label">
+          {t['agents.selector.label']}
+        </p>
+        <div class="agent-rail-list" role="group" aria-label={t['agents.selector.label']} data-i18n-aria="agents.selector.label">
+          {agentIds.map((id) => (
+            <button
+              type="button"
+              class="agent-rail-btn"
+              data-agent-btn={id}
+              aria-pressed={id === 'antigravity' ? 'true' : 'false'}
+            >
+              <AgentLogo agent={id} size={18} />
+              <span data-agent-btn-label={id}>{agentsByLang[lang][id].name}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <article
-        id="agent-detail-card"
-        class="rounded-xl border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-6 space-y-5"
-        aria-live="polite"
-      >
+      <article id="agent-detail-card" class="agent-panel" aria-live="polite">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 id="agent-detail-name" class="text-lg font-semibold">{initialAgent.name}</h3>
           <code id="agent-detail-flag" class="o-badge o-badge-accent">{initialAgent.flag}</code>
         </div>
         <p id="agent-detail-summary" class="body-copy">{initialAgent.summary}</p>
-        <pre class="rounded-lg border border-[rgb(var(--rule-strong))] bg-[var(--code-bg)] px-4 py-3 text-sm overflow-x-auto"><span class="command-prefix">$ </span><code id="agent-detail-cmd">{initialAgent.command}</code></pre>
 
-        <dl class="grid gap-4 sm:grid-cols-2 text-sm">
-          <div class="space-y-1">
-            <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.skills">{t['agents.field.skills']}</dt>
-            <dd><code id="agent-detail-skills" class="text-xs break-all">{initialAgent.skillsPath}</code></dd>
+        <div class="agent-step-block">
+          <p class="agent-step-label" data-i18n="agents.step.install">{t['agents.step.install']}</p>
+          <CopySnippet id="agent-install-snippet" command={initialAgent.command} />
+        </div>
+
+        <div class="agent-step-block">
+          <p class="agent-step-label" data-i18n="agents.step.calibrate">{t['agents.step.calibrate']}</p>
+          <div class="agent-invoke-bar">
+            <span class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.invoke">
+              {t['agents.field.invoke']}
+            </span>
+            <code id="agent-detail-invoke" class="text-xs font-semibold text-[rgb(var(--accent))]">{initialAgent.invocation}</code>
           </div>
-          <div class="space-y-1">
-            <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.rules">{t['agents.field.rules']}</dt>
-            <dd><code id="agent-detail-rules" class="text-xs break-all">{initialAgent.rulesPath}</code></dd>
-          </div>
-          <div class="space-y-1">
-            <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.mcp">{t['agents.field.mcp']}</dt>
-            <dd><code id="agent-detail-mcp" class="text-xs break-all">{initialAgent.mcpPath}</code></dd>
-          </div>
-          <div class="space-y-1">
-            <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.invoke">{t['agents.field.invoke']}</dt>
-            <dd><code id="agent-detail-invoke" class="text-xs font-semibold text-[rgb(var(--accent))]">{initialAgent.invocation}</code></dd>
-          </div>
-        </dl>
+          <dl class="agent-meta-grid" aria-label={t['agents.step.files']} data-i18n-aria="agents.step.files">
+            <div class="space-y-1">
+              <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.skills">{t['agents.field.skills']}</dt>
+              <dd><code id="agent-detail-skills" class="text-xs [overflow-wrap:anywhere]">{initialAgent.skillsPath}</code></dd>
+            </div>
+            <div class="space-y-1">
+              <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.rules">{t['agents.field.rules']}</dt>
+              <dd><code id="agent-detail-rules" class="text-xs [overflow-wrap:anywhere]">{initialAgent.rulesPath}</code></dd>
+            </div>
+            <div class="space-y-1">
+              <dt class="font-mono text-xs uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="agents.field.mcp">{t['agents.field.mcp']}</dt>
+              <dd><code id="agent-detail-mcp" class="text-xs [overflow-wrap:anywhere]">{initialAgent.mcpPath}</code></dd>
+            </div>
+          </dl>
+        </div>
 
         <p class="small-note border-t border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] pt-3">
-          <strong class="text-[rgb(var(--text-primary))]" data-i18n="agents.field.tip">{t['agents.field.tip']}</strong>:
-          <span id="agent-detail-tip">{initialAgent.tip}</span>
+          <strong class="text-[rgb(var(--text-primary))]" data-i18n="agents.field.tip">{t['agents.field.tip']}</strong>:{' '}<span id="agent-detail-tip">{initialAgent.tip}</span>
         </p>
       </article>
     </div>
@@ -88,6 +81,7 @@ const initialAgent = agentsByLang.es.antigravity;
 </section>
 
 <script>
+  import { translations } from '../i18n/translations';
   import { getLanguage } from '../scripts/preferences';
   import type { AgentData } from '../types';
 
@@ -98,7 +92,12 @@ const initialAgent = agentsByLang.es.antigravity;
     const nameEl = document.getElementById('agent-detail-name');
     const flagEl = document.getElementById('agent-detail-flag');
     const summaryEl = document.getElementById('agent-detail-summary');
-    const cmdEl = document.getElementById('agent-detail-cmd');
+    const snippetEl = document.getElementById('agent-install-snippet');
+    const cmdEl = snippetEl?.querySelector<HTMLElement>('[data-copy-text]') ?? null;
+    const copyBtnEl = snippetEl?.querySelector<HTMLButtonElement>('[data-copy-button]') ?? null;
+    const copyLabelEl = snippetEl?.querySelector<HTMLElement>('[data-copy-label]') ?? null;
+    const copyStatusEl = snippetEl?.querySelector<HTMLElement>('.copy-status') ?? null;
+    const copySelectEl = snippetEl?.querySelector<HTMLButtonElement>('.copy-select') ?? null;
     const skillsEl = document.getElementById('agent-detail-skills');
     const rulesEl = document.getElementById('agent-detail-rules');
     const mcpEl = document.getElementById('agent-detail-mcp');
@@ -120,6 +119,21 @@ const initialAgent = agentsByLang.es.antigravity;
       }
     };
 
+    const resetCopyState = (): void => {
+      const lang = getLanguage();
+      if (copyBtnEl) delete copyBtnEl.dataset.copied;
+      if (copyLabelEl) {
+        copyLabelEl.dataset.i18n = 'copy.copy';
+        copyLabelEl.textContent = translations[lang]['copy.copy'];
+      }
+      if (copyStatusEl) {
+        copyStatusEl.textContent = '';
+        delete copyStatusEl.dataset.state;
+        delete copyStatusEl.dataset.i18n;
+      }
+      if (copySelectEl) copySelectEl.hidden = true;
+    };
+
     const renderAgent = (agentId: string): void => {
       const lang = getLanguage();
       const item = raw[lang]?.[agentId] || raw.es?.[agentId];
@@ -130,11 +144,12 @@ const initialAgent = agentsByLang.es.antigravity;
       flagEl.textContent = item.flag;
       summaryEl.textContent = item.summary;
       cmdEl.textContent = item.command;
+      resetCopyState();
       skillsEl.textContent = item.skillsPath;
       rulesEl.textContent = item.rulesPath;
       mcpEl.textContent = item.mcpPath;
       invokeEl.textContent = item.invocation;
-      tipEl.textContent = ' ' + item.tip;
+      tipEl.textContent = item.tip;
     };
 
     for (const btn of buttons) {

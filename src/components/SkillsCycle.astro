@@ -1,14 +1,15 @@
 ---
-import { translations } from '../i18n/translations';
+import { translations, type Language } from '../i18n/translations';
 import { skillsByLang } from '../data/omnispec';
 
-const t = translations.es;
+const lang: Language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = translations[lang];
 const stageGroups = [
   { key: 'skills.stage.1', ids: ['init', 'discuss', 'specify'] },
   { key: 'skills.stage.2', ids: ['clarify', 'plan', 'tasks'] },
   { key: 'skills.stage.3', ids: ['implement', 'audit', 'converge'] }
 ];
-const initialSkill = skillsByLang.es.init;
+const initialSkill = skillsByLang[lang].init;
 ---
 <section class="section-band" id="flujo-skills" data-skills={JSON.stringify(skillsByLang)}>
   <div class="page-shell space-y-8">
@@ -17,25 +18,26 @@ const initialSkill = skillsByLang.es.init;
       <p class="lead-copy" data-i18n="skills.lead">{t['skills.lead']}</p>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] items-start">
-      <div class="space-y-5">
+    <div class="skills-workbench">
+      <div class="skills-matrix">
         {stageGroups.map((group) => (
-          <div class="space-y-2.5">
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n={group.key}>
+          <div class="skills-stage">
+            <p class="skills-stage-header" data-i18n={group.key}>
               {t[group.key]}
             </p>
-            <div class="flex flex-wrap gap-2" role="group" aria-label={t[group.key]}>
+            <div class="skills-stage-list" role="group" aria-label={t[group.key]} data-i18n-aria={group.key}>
               {group.ids.map((id) => {
-                const skill = skillsByLang.es[id];
+                const skill = skillsByLang[lang][id];
                 const selected = id === 'init';
                 return (
                   <button
                     type="button"
-                    class="o-pill"
+                    class="skill-row-btn"
                     data-skill-btn={id}
                     aria-pressed={selected ? 'true' : 'false'}
                   >
-                    <span>{skill.command}</span>
+                    <code class="skill-row-cmd">{skill.command}</code>
+                    <span class="skill-row-short" data-skill-short={id}>{skill.short}</span>
                   </button>
                 );
               })}
@@ -44,29 +46,26 @@ const initialSkill = skillsByLang.es.init;
         ))}
       </div>
 
-      <article
-        id="skill-detail-card"
-        class="rounded-xl border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-6 space-y-4"
-        aria-live="polite"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <code id="skill-detail-cmd" class="text-base font-semibold text-[rgb(var(--accent))]">{initialSkill.command}</code>
-          <span id="skill-detail-badge" class="o-badge o-badge-accent">{initialSkill.badge}</span>
+      <article id="skill-detail-card" class="skills-inspector" aria-live="polite">
+        <div class="skills-inspector-main">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <code id="skill-detail-cmd" class="text-base font-semibold text-[rgb(var(--accent))]">{initialSkill.command}</code>
+            <span id="skill-detail-badge" class="o-badge o-badge-accent">{initialSkill.badge}</span>
+          </div>
+          <p id="skill-detail-purpose" class="body-copy">{initialSkill.purpose}</p>
+          <div class="skills-invoke-row">
+            <span class="skills-meta-label" data-i18n="skills.label.example">{t['skills.label.example']}</span>
+            <code id="skill-detail-example" class="text-xs text-[rgb(var(--text-primary))]">{initialSkill.example}</code>
+          </div>
         </div>
-        <p id="skill-detail-purpose" class="body-copy">{initialSkill.purpose}</p>
-        <div class="space-y-2">
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="skills.label.outputs">
+
+        <div class="skills-inspector-outputs">
+          <p class="skills-meta-label" data-i18n="skills.label.outputs">
             {t['skills.label.outputs']}
           </p>
           <div id="skill-detail-outputs" class="flex flex-wrap gap-2">
             {initialSkill.outputs.map((out) => <code class="o-badge">{out}</code>)}
           </div>
-        </div>
-        <div class="space-y-1.5 pt-2 border-t border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))]">
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="skills.label.example">
-            {t['skills.label.example']}
-          </p>
-          <blockquote id="skill-detail-example" class="example-quote font-mono text-xs">{initialSkill.example}</blockquote>
         </div>
       </article>
     </div>
@@ -89,15 +88,25 @@ const initialSkill = skillsByLang.es.init;
 
     let currentSkill = 'init';
 
+    const syncButtons = (skillId: string): void => {
+      const lang = getLanguage();
+      for (const btn of buttons) {
+        const id = btn.dataset.skillBtn;
+        if (!id) continue;
+        btn.setAttribute('aria-pressed', String(id === skillId));
+        const shortEl = btn.querySelector<HTMLElement>('[data-skill-short]');
+        if (shortEl && raw[lang]?.[id]) {
+          shortEl.textContent = raw[lang][id].short;
+        }
+      }
+    };
+
     const renderSkill = (skillId: string): void => {
       const lang = getLanguage();
       const item = raw[lang]?.[skillId] || raw.es?.[skillId];
       if (!item || !cmdEl || !badgeEl || !purposeEl || !outputsEl || !exampleEl) return;
       currentSkill = skillId;
-
-      for (const btn of buttons) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.skillBtn === skillId));
-      }
+      syncButtons(skillId);
 
       cmdEl.textContent = item.command;
       badgeEl.textContent = item.badge;

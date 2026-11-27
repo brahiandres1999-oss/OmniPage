@@ -18,8 +18,9 @@ export interface AgentData {
 export interface SkillItem {
   id: string;
   command: string;
-  stage: '1 · Entender' | '2 · Planificar' | '3 · Verificar' | '1 · Understand' | '2 · Plan' | '3 · Verify';
+  stage: '1 · Entender' | '2 · Planificar' | '3 · Construir y verificar' | '1 · Understand' | '2 · Plan' | '3 · Build & Verify';
   badge: string;
+  short: string;
   purpose: string;
   outputs: string[];
   example: string;

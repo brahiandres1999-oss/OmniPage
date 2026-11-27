@@ -26,7 +26,7 @@ import Icon from './Icon.astro';
 >
   <canvas id="ascii-spec-canvas" class="w-full h-full block pointer-events-none"></canvas>
 </div>
-<button type="button" id="ascii-pause" class="canvas-toggle" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" hidden><Icon name="pause" size={16} class="ascii-pause-mark" /><Icon name="play" size={16} class="ascii-play-mark" /></button>
+<button type="button" id="ascii-pause" class="canvas-toggle" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" data-i18n-aria="motion.pause" data-i18n-title="motion.pause" hidden><Icon name="pause" size={16} class="ascii-pause-mark" /><Icon name="play" size={16} class="ascii-play-mark" /></button>
 
 <script>
   import { getLanguage } from '../scripts/preferences';

@@ -1,7 +1,8 @@
 ---
 import { Button } from './ui/button';
-import { translations } from '../i18n/translations';
-const t = translations.es;
+import { translations, type Language } from '../i18n/translations';
+const lang: Language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = translations[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const searchIndex = [
   { href: '/docs/#instalacion', es: '1. Instalación, Bun y modo Plugin Huella Cero', en: '1. Installation, Bun and Zero-Footprint Plugin', tagEs: 'Docs', tagEn: 'Docs' },
@@ -26,10 +27,10 @@ const searchIndex = [
       id="cmdk-input"
       type="search"
       class="cmdk-input"
-      placeholder="Buscar en docs y novedades (FIT, Omni-Design, MCP, clean, HMAC)…"
+      placeholder={lang === 'en' ? 'Search docs and releases (FIT, Omni-Design, MCP, clean, HMAC)…' : 'Buscar en docs y novedades (FIT, Omni-Design, MCP, clean, HMAC)…'}
       data-placeholder-es="Buscar en docs y novedades (FIT, Omni-Design, MCP, clean, HMAC)…"
       data-placeholder-en="Search docs and releases (FIT, Omni-Design, MCP, clean, HMAC)…"
-      aria-label="Buscar en OmniSpec"
+      aria-label={t['cmdk.title']}
       data-i18n-aria="cmdk.title"
     />
     <form method="dialog">

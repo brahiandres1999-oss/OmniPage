@@ -139,6 +139,32 @@ test('English routes contain translated HTML, localized prefixes and reciprocal 
     assert.equal(en('[data-locale="en"][hidden]').length, 0);
     assert.equal(en('.desktop-nav a').filter((_, el) => !en(el).attr('href')?.startsWith('/en/')).length, 0);
   }
+
+  const $enHome = load(pages.get('/en/'));
+  $enHome('[hidden]').remove();
+  const enHomeText = $enHome('main').text();
+  for (const leakedEs of ['Base del repositorio', 'Mapea stack', 'Genérico', 'Si cambias de repositorio', 'Configúralo']) {
+    assert.ok(!enHomeText.includes(leakedEs), `/en/ leaked Spanish string: ${leakedEs}`);
+  }
+
+  const $enDocs = load(pages.get('/en/docs/'));
+  $enDocs('[hidden]').remove();
+  const enDocsText = $enDocs('main').text();
+  for (const leakedDocsEs of ['tu-repositorio/', 'rediseñar flujo', 'Contratos del proyecto']) {
+    assert.ok(!enDocsText.includes(leakedDocsEs), `/en/docs/ leaked Spanish string: ${leakedDocsEs}`);
+  }
+
+  for (const docsRoute of ['/docs/', '/en/docs/']) {
+    const $docs = load(pages.get(docsRoute));
+    $docs('details').each((_, el) => {
+      assert.equal($docs(el).children('summary').length, 1, `${docsRoute}: every <details> must have exactly 1 direct <summary>`);
+    });
+  }
+
+  for (const homeRoute of ['/', '/en/']) {
+    const $home = load(pages.get(homeRoute));
+    assert.equal($home('#agent-install-snippet [data-copy-button]').length, 1, `${homeRoute}: agent selector must include CopySnippet copy button`);
+  }
 });
 
 test('social previews and fonts are local, and sitemap describes all language routes cleanly', () => {

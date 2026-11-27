@@ -99,8 +99,15 @@ const repoUrl = 'https://github.com/brahiandres1999-oss/omni-spec';
               From there, investigate without modifying files using <code>/omni-discuss</code> or launch a formal work item directly with <code>/omni-specify</code>.
             </p>
           </div>
-          <pre><code>/omni-init
+          <pre data-locale="es"><code>/omni-init
 /omni-specify rediseñar flujo de exportación CSV con validación previa
+/omni-plan
+/omni-tasks
+/omni-implement
+/omni-audit
+/omni-converge</code></pre>
+          <pre data-locale="en" hidden><code>/omni-init
+/omni-specify redesign CSV export flow with pre-flight validation
 /omni-plan
 /omni-tasks
 /omni-implement
@@ -120,7 +127,7 @@ const repoUrl = 'https://github.com/brahiandres1999-oss/omni-spec';
               In <code>0.10.0</code>, your repository holds only readable specs and declarative contracts. Operational runtime state —FTS5 SQLite + AST graph, HMAC signing keys and Auth Broker approvals— lives externally under <code>~/.omni-spec/projects/&lt;hash&gt;/</code>.
             </p>
           </div>
-          <pre><code>tu-repositorio/
+          <pre data-locale="es"><code>tu-repositorio/
 ├── CONSTITUTION.md
 ├── .omni-spec/
 │   └── contracts.json          # Contratos del proyecto (--from)
@@ -138,6 +145,24 @@ const repoUrl = 'https://github.com/brahiandres1999-oss/omni-spec';
 ├── memory.db                   # Memoria FTS5 + grafo AST determinista
 ├── attestation.key             # Llave local HMAC-SHA256 v4
 └── auth.dat                    # Sesiones y autorizaciones Auth Broker</code></pre>
+          <pre data-locale="en" hidden><code>your-repository/
+├── CONSTITUTION.md
+├── .omni-spec/
+│   └── contracts.json          # Project contracts (--from)
+└── specs/
+    ├── project-context.md
+    └── 001-work-item-slug/
+        ├── spec.md             # Requirements and EARS criteria
+        ├── plan.md             # Architecture + UI &amp; Interaction Design
+        ├── tasks.json          # Traceable tasks with checkIds
+        ├── tasks.md            # Synchronized readable view
+        ├── acceptance.json     # Schema v2 (automated / manual)
+        └── verification.md     # Executed closure evidence
+
+~/.omni-spec/projects/&lt;hash&gt;/
+├── memory.db                   # FTS5 memory + deterministic AST graph
+├── attestation.key             # Local HMAC-SHA256 v4 key
+└── auth.dat                    # Auth Broker sessions and approvals</code></pre>
         </section>
 
         <section id="arquetipos">
@@ -352,8 +377,10 @@ omni-spec complete 001 --json</code></pre>
           </div>
           <div class="o-accordion">
             <details open>
-              <summary data-locale="es">Perfil general (--profile general) + .omni-spec/contracts.json</summary>
-              <summary data-locale="en" hidden>General profile (--profile general) + .omni-spec/contracts.json</summary>
+              <summary>
+                <span data-locale="es">Perfil general (--profile general) + .omni-spec/contracts.json</span>
+                <span data-locale="en" hidden>General profile (--profile general) + .omni-spec/contracts.json</span>
+              </summary>
               <div class="o-accordion-body">
                 <p data-locale="es">
                   Define reglas de build, tests, convenciones de UI, restricciones de publicación o despliegue y contratos de API en un único archivo versionable sin acoplar el motor a sectores cerrados.

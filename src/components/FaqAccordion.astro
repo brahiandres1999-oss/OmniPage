@@ -1,32 +1,36 @@
 ---
-import { translations } from '../i18n/translations';
+import Icon from './Icon.astro';
+import { translations, type Language } from '../i18n/translations';
 import { faqsByLang } from '../data/omnispec';
 
-const t = translations.es;
+const lang: Language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = translations[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docsHref = base + (lang === 'en' ? '/en/docs/' : '/docs/');
 ---
 <section class="section-band" id="faq">
-  <div class="page-shell space-y-8">
-    <div class="space-y-3">
-      <h2 class="section-title" data-i18n="faq.title">{t['faq.title']}</h2>
-      <p class="lead-copy" data-i18n="faq.lead">{t['faq.lead']}</p>
-    </div>
+  <div class="page-shell">
+    <div class="faq-layout">
+      <div class="faq-aside">
+        <h2 class="section-title" data-i18n="faq.title">{t['faq.title']}</h2>
+        <p class="lead-copy" data-i18n="faq.lead">{t['faq.lead']}</p>
+        <div class="faq-aside-cta">
+          <p class="small-note" data-i18n="faq.more">{t['faq.more']}</p>
+          <a class="quiet-link" href={docsHref}>
+            <span data-i18n="faq.docsLink">{t['faq.docsLink']}</span>
+            <Icon name="arrow" size={16} />
+          </a>
+        </div>
+      </div>
 
-    <div class="o-accordion" data-locale="es">
-      {faqsByLang.es.map((item, idx) => (
-        <details open={idx === 0}>
-          <summary>{item.q}</summary>
-          <p class="o-accordion-body">{item.a}</p>
-        </details>
-      ))}
-    </div>
-
-    <div class="o-accordion" data-locale="en" hidden>
-      {faqsByLang.en.map((item, idx) => (
-        <details open={idx === 0}>
-          <summary>{item.q}</summary>
-          <p class="o-accordion-body">{item.a}</p>
-        </details>
-      ))}
+      <div class="o-accordion">
+        {faqsByLang[lang].map((item, idx) => (
+          <details open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p class="o-accordion-body">{item.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>

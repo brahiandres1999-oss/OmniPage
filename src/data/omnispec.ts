@@ -226,6 +226,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-init',
       stage: '1 · Entender',
       badge: 'Base del repositorio',
+      short: 'Mapea stack y contexto',
       purpose: 'Mapea stack, convenciones, pruebas disponibles, constitución y contexto vivo del proyecto antes de tocar código.',
       outputs: ['CONSTITUTION.md', 'specs/project-context.md', '.omni-spec/contracts.json'],
       example: '/omni-init'
@@ -235,6 +236,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-discuss',
       stage: '1 · Entender',
       badge: 'Exploración sin código',
+      short: 'Explora sin editar código',
       purpose: 'Analiza arquitectura, bugs o alternativas con evidencia del repositorio sin editar archivos hasta acordar dirección.',
       outputs: ['Diagnóstico con evidencia', 'Opciones evaluadas', 'Observación en memory.db'],
       example: '/omni-discuss evaluar migración a Astro 7 sin islas React en runtime'
@@ -244,6 +246,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-specify',
       stage: '1 · Entender',
       badge: 'Contrato FIT v2',
+      short: 'Define alcance y criterios',
       purpose: 'Convierte la solicitud en un trabajo clasificado (feature, bugfix, techdebt o rfc) con criterios EARS medibles y alcance explícito.',
       outputs: ['specs/001-<slug>/spec.md', 'specs/001-<slug>/acceptance.json'],
       example: '/omni-specify rediseñar portal v0.10.0 con tokens Alabastro y Humo Cálido'
@@ -253,6 +256,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-clarify',
       stage: '2 · Planificar',
       badge: 'Cero suposiciones',
+      short: 'Resuelve decisiones abiertas',
       purpose: 'Detecta decisiones abiertas de producto, contratos de UI o permisos y las resuelve antes de invertir contexto en código.',
       outputs: ['Preguntas acotadas', 'Restricciones fijadas en spec.md'],
       example: '/omni-clarify'
@@ -262,6 +266,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-plan',
       stage: '2 · Planificar',
       badge: 'Diseño + UI',
+      short: 'Diseña arquitectura y UI',
       purpose: 'Define la arquitectura técnica, analiza blast-radius AST y exige sección ## UI & Interaction Design en trabajos con interfaz.',
       outputs: ['specs/001-<slug>/plan.md', 'omni-spec design grill 001'],
       example: '/omni-plan'
@@ -271,6 +276,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-tasks',
       stage: '2 · Planificar',
       badge: 'Trazabilidad',
+      short: 'Desglosa tareas verificables',
       purpose: 'Descompone plan.md en tareas atómicas vinculadas a criterios AC-XX y compuertas ejecutables en tasks.json y tasks.md.',
       outputs: ['specs/001-<slug>/tasks.json', 'specs/001-<slug>/tasks.md'],
       example: '/omni-tasks'
@@ -278,8 +284,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     implement: {
       id: 'implement',
       command: '/omni-implement',
-      stage: '3 · Verificar',
+      stage: '3 · Construir y verificar',
       badge: 'Ejecución controlada',
+      short: 'Ejecuta cambios acotados',
       purpose: 'Implementa tarea por tarea respetando alcance, contratos del perfil general y verificaciones reales tras cada cambio.',
       outputs: ['Código validado', 'Checks verdes de build/test/design'],
       example: '/omni-implement T-03'
@@ -287,8 +294,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     audit: {
       id: 'audit',
       command: '/omni-audit',
-      stage: '3 · Verificar',
+      stage: '3 · Construir y verificar',
       badge: 'Coherencia y Slop Guard',
+      short: 'Audita coherencia y UI',
       purpose: 'Audita sincronía entre spec, plan, tareas, evidencia y ejecuta UI-Slop Guard + checks Guardian sin aprobar nada por intuición.',
       outputs: ['omni-spec audit 001 --json', 'omni-spec design check --json'],
       example: '/omni-audit'
@@ -296,8 +304,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     converge: {
       id: 'converge',
       command: '/omni-converge',
-      stage: '3 · Verificar',
+      stage: '3 · Construir y verificar',
       badge: 'Cierre y firma HMAC v4',
+      short: 'Verifica y firma el cierre',
       purpose: 'Contrasta cada criterio en acceptance.json con evidencia observada, registra verification.md y firma la atestación HMAC-SHA256 v4.',
       outputs: ['specs/001-<slug>/verification.md', 'Atestación ~/.omni-spec/.../attestation.key'],
       example: '/omni-converge'
@@ -309,6 +318,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-init',
       stage: '1 · Understand',
       badge: 'Repository baseline',
+      short: 'Map stack & context',
       purpose: 'Maps stack, conventions, available test commands, constitution and live project context before touching code.',
       outputs: ['CONSTITUTION.md', 'specs/project-context.md', '.omni-spec/contracts.json'],
       example: '/omni-init'
@@ -318,6 +328,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-discuss',
       stage: '1 · Understand',
       badge: 'Read-only exploration',
+      short: 'Explore without edits',
       purpose: 'Analyzes architecture, bugs or trade-offs backed by repository evidence without modifying files until direction is agreed.',
       outputs: ['Evidence-backed diagnosis', 'Trade-off notes', 'Observation in memory.db'],
       example: '/omni-discuss evaluate Astro 7 migration with zero runtime React islands'
@@ -327,6 +338,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-specify',
       stage: '1 · Understand',
       badge: 'FIT v2 contract',
+      short: 'Scope & EARS criteria',
       purpose: 'Turns a request into a typed work item (feature, bugfix, techdebt or rfc) with measurable EARS acceptance criteria.',
       outputs: ['specs/001-<slug>/spec.md', 'specs/001-<slug>/acceptance.json'],
       example: '/omni-specify redesign v0.10.0 portal with Alabastro and Warm Smoke tokens'
@@ -336,6 +348,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-clarify',
       stage: '2 · Plan',
       badge: 'Zero guesswork',
+      short: 'Resolve open decisions',
       purpose: 'Surfaces open product, UI contract or authorization decisions and resolves them before coding begins.',
       outputs: ['Targeted questions', 'Constraints locked into spec.md'],
       example: '/omni-clarify'
@@ -345,6 +358,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-plan',
       stage: '2 · Plan',
       badge: 'Architecture + UI',
+      short: 'Architecture & UI plan',
       purpose: 'Designs the technical solution, runs AST blast-radius checks and enforces ## UI & Interaction Design when UI changes exist.',
       outputs: ['specs/001-<slug>/plan.md', 'omni-spec design grill 001'],
       example: '/omni-plan'
@@ -354,6 +368,7 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
       command: '/omni-tasks',
       stage: '2 · Plan',
       badge: 'Traceability',
+      short: 'Traceable task breakdown',
       purpose: 'Breaks plan.md down into atomic tasks mapped to AC-XX criteria and deterministic checks inside tasks.json and tasks.md.',
       outputs: ['specs/001-<slug>/tasks.json', 'specs/001-<slug>/tasks.md'],
       example: '/omni-tasks'
@@ -361,8 +376,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     implement: {
       id: 'implement',
       command: '/omni-implement',
-      stage: '3 · Verify',
+      stage: '3 · Build & Verify',
       badge: 'Scoped execution',
+      short: 'Scoped code execution',
       purpose: 'Executes task by task while respecting scope boundaries, general profile contracts and real checks after every change.',
       outputs: ['Validated code', 'Passing build/test/design checks'],
       example: '/omni-implement T-03'
@@ -370,8 +386,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     audit: {
       id: 'audit',
       command: '/omni-audit',
-      stage: '3 · Verify',
+      stage: '3 · Build & Verify',
       badge: 'Coherence & Slop Guard',
+      short: 'Coherence & UI audit',
       purpose: 'Audits consistency across spec, plan, tasks and evidence, and runs UI-Slop Guard + Guardian gates instead of intuition.',
       outputs: ['omni-spec audit 001 --json', 'omni-spec design check --json'],
       example: '/omni-audit'
@@ -379,8 +396,9 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
     converge: {
       id: 'converge',
       command: '/omni-converge',
-      stage: '3 · Verify',
+      stage: '3 · Build & Verify',
       badge: 'Closure & HMAC v4 sign-off',
+      short: 'Verify & HMAC sign-off',
       purpose: 'Verifies every criterion in acceptance.json against observed evidence, writes verification.md and signs HMAC-SHA256 v4.',
       outputs: ['specs/001-<slug>/verification.md', 'Attestation ~/.omni-spec/.../attestation.key'],
       example: '/omni-converge'
@@ -391,46 +409,46 @@ export const skillsByLang: Record<Language, Record<string, SkillItem>> = {
 export const faqsByLang: Record<Language, FaqItem[]> = {
   es: [
     {
-      q: '¿Qué cambia en OmniSpec 0.10.0 frente a versiones anteriores?',
-      a: 'La versión 0.10.0 reemplaza perfiles sectoriales fijos por un perfil general único y contratos por proyecto (.omni-spec/contracts.json), introduce Omni-Design con 6 arquetipos y UI-Slop Guard de 14 reglas, unifica la memoria y el grafo AST en SQLite externo (memory.db) y protege el cierre con atestación HMAC-SHA256 v4.'
+      q: '¿Ensucia mi repositorio o me obliga a subir specs/ a Git?',
+      a: 'Tú decides qué entra en Git. El estado pesado (memory.db, grafo AST, llaves HMAC y Auth Broker) vive siempre fuera del repo en ~/.omni-spec/. En modo workspace cada agente crea solo su adaptador (p. ej. .claude/ o .cursor/) junto a CONSTITUTION.md y specs/, que puedes versionar con tu equipo o dejar solo en local (.gitignore / .git/info/exclude); y en Antigravity además existe --agent plugin (~180 KB) para mantener también skills y hooks fuera del proyecto.'
     },
     {
-      q: '¿Tengo que llenar el repositorio de archivos de configuración si uso varios proyectos?',
-      a: 'No. Con npx --yes omni-spec init --agent plugin (~180 KB en ~/.gemini/config/plugins/omni-spec/) trabajas en modo huella cero sin tocar el árbol de archivos hasta que abras una especificación en specs/. La base SQLite, llaves HMAC y sesiones Auth Broker viven fuera del repo.'
+      q: '¿Tengo que pasar por las 9 skills para un cambio pequeño?',
+      a: 'No. FIT v2 mide el alcance y riesgo real de cada tarea: un ajuste localizado entra por la ruta light con un contrato breve y verificación directa, mientras que un rediseño o cambio arquitectónico escala a full o decision.'
     },
     {
-      q: '¿En qué orden ejecuto las 9 skills en un cambio real?',
-      a: 'Primero /omni-init (una vez por proyecto). Para explorar sin editar usas /omni-discuss. Cuando decides cambiar código pasas por /omni-specify → /omni-clarify → /omni-plan → /omni-tasks → /omni-implement → /omni-audit → /omni-converge. En arreglos ligeros, FIT v2 reduce automáticamente el ceremonial.'
+      q: '¿Sirve en proyectos ya existentes o solo desde cero?',
+      a: 'Está pensado especialmente para repositorios existentes. /omni-init inspecciona tu stack, scripts de prueba y convenciones actuales sin tocar tu código, y construye el grafo AST para calcular impacto antes de editar.'
     },
     {
-      q: '¿Cómo funciona UI-Slop Guard y la Matriz 4+1 de Omni-Design?',
-      a: 'Cuando un plan incluye interfaz, OmniSpec exige definir un arquetipo DTCG y cubrir explícitamente los estados Loading, Empty, Error, Protected y Success. Antes de cerrar, omni-spec design check audita el código CSS/UI frente a 14 reglas deterministas como foco suprimido, animaciones fuera del compositor o badge spam.'
+      q: '¿Envía mi código a la nube o añade dependencias a mi aplicación?',
+      a: 'No. Todo se ejecuta 100 % en local sin telemetría ni cuentas externas, y no agrega ninguna librería de runtime a tu código fuente ni a tu bundle de producción; solo requiere Node.js >= 20 o Bun >= 1.2 para ejecutar el CLI.'
     },
     {
-      q: '¿Funciona si uso Antigravity, Claude Code, Cursor u OpenCode indistintamente?',
-      a: 'Sí. OmniSpec genera adaptadores para Antigravity, Claude Code, Cursor, Codex CLI, GitHub Copilot, OpenCode, Kilo Code, Gemini CLI y modo Genérico, incluyendo configuración automática MCP de 7 herramientas en los 7 hosts compatibles y soporte directo de /omni-init.'
+      q: '¿Qué pasa si mi equipo mezcla agentes distintos en el mismo proyecto?',
+      a: 'Las especificaciones en specs/, los contratos y CONSTITUTION.md son archivos agnósticos del agente. Cada persona usa su herramienta habitual (Antigravity, Claude Code, Cursor, OpenCode, etc.) con el mismo contexto y las mismas compuertas.'
     }
   ],
   en: [
     {
-      q: 'What changed in OmniSpec 0.10.0 compared to earlier releases?',
-      a: 'Version 0.10.0 replaces industry-specific presets with a single general profile plus per-project contracts (.omni-spec/contracts.json), adds Omni-Design with 6 archetypes and a 14-rule UI-Slop Guard, moves FTS5 memory and AST cartography into external SQLite (memory.db) and secures closure with HMAC-SHA256 v4.'
+      q: 'Does it clutter my repository or force me to commit specs/ to Git?',
+      a: 'You control what gets tracked in Git. Heavy runtime state (memory.db, AST graph, HMAC keys and Auth Broker) always lives outside the repo under ~/.omni-spec/. In workspace mode each host writes only its own adapter (e.g. .claude/ or .cursor/) alongside CONSTITUTION.md and specs/, which you can commit for your team or keep strictly local (.gitignore / .git/info/exclude); in Antigravity, --agent plugin (~180 KB) keeps skills and hooks outside the repo too.'
     },
     {
-      q: 'Do I have to clutter every repository with configuration folders?',
-      a: 'No. With npx --yes omni-spec init --agent plugin (~180 KB inside ~/.gemini/config/plugins/omni-spec/) you get zero-footprint installation without polluting your repository until you create specs/. SQLite memory, HMAC keys and Auth Broker data stay external.'
+      q: 'Do I have to run all 9 skills for a small fix?',
+      a: 'No. FIT v2 scores real scope and risk: a localized tweak takes the light route with a concise contract and direct verification, while broad UI or architectural changes scale up to full or decision.'
     },
     {
-      q: 'In what order should I run the 9 skills on a real change?',
-      a: 'Start with /omni-init once per codebase. Use /omni-discuss for read-only investigation. For code changes follow /omni-specify → /omni-clarify → /omni-plan → /omni-tasks → /omni-implement → /omni-audit → /omni-converge. For small edits, FIT v2 keeps specs lightweight.'
+      q: 'Does it work on existing repositories or only greenfield projects?',
+      a: 'It is built for existing codebases. /omni-init maps your actual stack, test scripts and conventions without modifying source files, then builds an AST dependency graph to measure blast radius before edits.'
     },
     {
-      q: 'How do UI-Slop Guard and the 4+1 Matrix work in Omni-Design?',
-      a: 'Whenever work touches UI, OmniSpec requires picking one of 6 DTCG archetypes and covering Loading, Empty, Error, Protected and Success states. Before shipping, omni-spec design check validates stylesheets and components against 14 deterministic rules.'
+      q: 'Does it upload my code or add runtime dependencies to my app?',
+      a: 'No. Everything runs 100% locally with zero telemetry or cloud accounts, and it adds zero runtime packages to your app bundle — only Node.js >= 20 or Bun >= 1.2 to invoke the CLI.'
     },
     {
-      q: 'Can I switch between Antigravity, Claude Code, Cursor and OpenCode?',
-      a: 'Yes. OmniSpec installs dedicated adapters for Antigravity, Claude Code, Cursor, Codex CLI, GitHub Copilot, OpenCode, Kilo Code, Gemini CLI and Generic hosts, automatically wiring the 7-tool MCP server in all 7 MCP-capable hosts with /omni-init support.'
+      q: 'What if my team mixes different coding agents in the same repo?',
+      a: 'Specs under specs/, project contracts and CONSTITUTION.md are completely host-agnostic. Each teammate uses their preferred agent (Antigravity, Claude Code, Cursor, OpenCode, etc.) against the exact same context and verification gates.'
     }
   ]
 };

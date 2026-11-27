@@ -1,21 +1,24 @@
 ---
 import { installCommand } from '../data/omnispec';
+import { translations, type Language } from '../i18n/translations';
 import { Button } from './ui/button';
 import Icon from './Icon.astro';
 interface Props { command?: string; id?: string; prefix?: string; }
 const { command = installCommand, id, prefix = '$' } = Astro.props;
+const lang: Language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = translations[lang];
 ---
 <div class="copy-snippet" id={id}>
   <div class="command-row">
-    <pre tabindex="0" role="region" aria-label="Comando completo" data-i18n-aria="copy.region"><span class="command-prefix" aria-hidden="true">{prefix} </span><code data-copy-text>{command}</code></pre>
-    <Button variant="ghost" size="sm" className="copy-button" data-copy-button="" aria-label="Copiar comando" data-i18n-aria="copy.aria">
+    <pre tabindex="0" role="region" aria-label={t['copy.region']} data-i18n-aria="copy.region"><span class="command-prefix" aria-hidden="true">{prefix} </span><code data-copy-text>{command}</code></pre>
+    <Button variant="ghost" size="sm" className="copy-button" data-copy-button="" aria-label={t['copy.aria']} data-i18n-aria="copy.aria">
       <Icon name="copy" size={16} class="copy-icon" />
       <Icon name="circle-check" size={16} class="check-icon" />
-      <span data-copy-label data-i18n="copy.copy">Copiar</span>
+      <span data-copy-label data-i18n="copy.copy">{t['copy.copy']}</span>
     </Button>
   </div>
   <p class="copy-status" role="status" aria-atomic="true"></p>
-  <Button variant="link" size="sm" className="text-button copy-select" hidden data-i18n="copy.select">Seleccionar comando</Button>
+  <Button variant="link" size="sm" className="text-button copy-select" hidden data-i18n="copy.select">{t['copy.select']}</Button>
 </div>
 <script>
   import { translations } from '../i18n/translations';
