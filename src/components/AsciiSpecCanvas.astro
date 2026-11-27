@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 /**
  * AsciiSpecCanvas — Lienzo interactivo de partículas ASCII del logo OmniSpec.
  *
@@ -25,7 +26,7 @@
 >
   <canvas id="ascii-spec-canvas" class="w-full h-full block pointer-events-none"></canvas>
 </div>
-<button type="button" id="ascii-pause" class="canvas-toggle" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="ascii-pause-mark" d="M8 5v14M16 5v14"/><path class="ascii-play-mark" d="m8 5 11 7-11 7Z"/></svg></button>
+<button type="button" id="ascii-pause" class="canvas-toggle" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" hidden><Icon name="pause" size={16} class="ascii-pause-mark" /><Icon name="play" size={16} class="ascii-play-mark" /></button>
 
 <script>
   import { getLanguage } from '../scripts/preferences';

@@ -1,0 +1,136 @@
+---
+import { Button } from './ui/button';
+import { translations } from '../i18n/translations';
+const t = translations.es;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const searchIndex = [
+  { href: '/docs/#instalacion', es: '1. Instalación, Bun y modo Plugin Huella Cero', en: '1. Installation, Bun and Zero-Footprint Plugin', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#quickstart', es: '2. Tu primer proyecto con /omni-init', en: '2. Your first project with /omni-init', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#estructura', es: '3. Archivos del proyecto (specs/) y memory.db externo', en: '3. Project files (specs/) and external memory.db', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#arquetipos', es: '4. Arquetipos y rutas proporcionales FIT v2', en: '4. Archetypes and proportional FIT v2 routes', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#constitucion', es: '5. Constitución, Zero Slop Guard y Matriz 4+1', en: '5. Constitution, Zero Slop Guard and 4+1 Matrix', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#flujo', es: '6. Las 9 skills en tres etapas', en: '6. The 9 skills across three stages', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#quality-gates', es: '7. Checks EARS, Human Gates, Guardian y HMAC v4', en: '7. EARS Checks, Human Gates, Guardian and HMAC v4', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#motores-010', es: '8. Motores 0.10.0: Omni-Design, Cartografía AST y MCP', en: '8. 0.10.0 Engines: Omni-Design, AST Cartography and MCP', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#perfil-contratos', es: '9. Perfil general, contracts.json y Auth Broker', en: '9. General profile, contracts.json and Auth Broker', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#adaptadores-agentes', es: '10. Adaptadores de agentes y configuración MCP', en: '10. Agent adapters and automatic MCP setup', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#mantenimiento', es: '11. Actualizar (doctor, update) y migrar con clean', en: '11. Update (doctor, update) and migrate with clean', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/docs/#recuperacion', es: '12. Resolver problemas frecuentes', en: '12. Troubleshooting', tagEs: 'Docs', tagEn: 'Docs' },
+  { href: '/changelog/', es: 'Novedades v0.10.0 (26 nov 2026), v0.10.1 y v0.9.0', en: 'Releases v0.10.0 (26 Nov 2026), v0.10.1 and v0.9.0', tagEs: 'Novedades', tagEn: 'Releases' }
+];
+---
+<dialog id="cmdk-dialog" closedby="any" aria-labelledby="cmdk-title" data-base={base} data-index={JSON.stringify(searchIndex)}>
+  <div class="p-4 border-b border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] flex items-center gap-3">
+    <h2 id="cmdk-title" class="sr-only" data-i18n="cmdk.title">{t['cmdk.title']}</h2>
+    <input
+      id="cmdk-input"
+      type="search"
+      class="cmdk-input"
+      placeholder="Buscar en docs y novedades (FIT, Omni-Design, MCP, clean, HMAC)…"
+      data-placeholder-es="Buscar en docs y novedades (FIT, Omni-Design, MCP, clean, HMAC)…"
+      data-placeholder-en="Search docs and releases (FIT, Omni-Design, MCP, clean, HMAC)…"
+      aria-label="Buscar en OmniSpec"
+      data-i18n-aria="cmdk.title"
+    />
+    <form method="dialog">
+      <Button variant="ghost" size="sm" type="submit" data-i18n="cmdk.close">{t['cmdk.close']}</Button>
+    </form>
+  </div>
+  <div id="cmdk-results" class="p-3 max-h-80 overflow-y-auto space-y-1"></div>
+</dialog>
+
+<script>
+  import { getLanguage } from '../scripts/preferences';
+
+  const dialog = document.getElementById('cmdk-dialog') as HTMLDialogElement | null;
+  const input = document.getElementById('cmdk-input') as HTMLInputElement | null;
+  const results = document.getElementById('cmdk-results');
+
+  if (dialog && input && results) {
+    interface SearchItem { href: string; es: string; en: string; tagEs: string; tagEn: string; }
+    const base = dialog.dataset.base || '';
+    const items: SearchItem[] = JSON.parse(dialog.dataset.index || '[]');
+
+    const syncPlaceholder = (): void => {
+      const lang = getLanguage();
+      const ph = input.getAttribute('data-placeholder-' + lang);
+      if (ph) input.placeholder = ph;
+    };
+
+    const render = (query: string): void => {
+      const lang = getLanguage();
+      const prefix = lang === 'en' ? '/en' : '';
+      const q = query.trim().toLowerCase();
+      const hits = items.filter((item) => {
+        const title = lang === 'en' ? item.en : item.es;
+        const tag = lang === 'en' ? item.tagEn : item.tagEs;
+        return !q || title.toLowerCase().includes(q) || tag.toLowerCase().includes(q);
+      });
+
+      results.textContent = '';
+      if (hits.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-6 text-center space-y-2';
+        const p = document.createElement('p');
+        p.className = 'text-sm text-[rgb(var(--text-secondary))]';
+        p.textContent = lang === 'en' ? `No results for “${query}”.` : `Sin resultados para «${query}».`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'o-btn-outline';
+        btn.textContent = lang === 'en' ? 'Clear search' : 'Limpiar búsqueda';
+        btn.addEventListener('click', () => {
+          input.value = '';
+          render('');
+          input.focus();
+        });
+        empty.append(p, btn);
+        results.appendChild(empty);
+        return;
+      }
+
+      for (const item of hits) {
+        const link = document.createElement('a');
+        link.className = 'cmdk-item';
+        link.href = base + prefix + item.href;
+        const label = document.createElement('span');
+        label.className = 'text-sm font-medium';
+        label.textContent = lang === 'en' ? item.en : item.es;
+        const badge = document.createElement('span');
+        badge.className = 'o-badge';
+        badge.textContent = lang === 'en' ? item.tagEn : item.tagEs;
+        link.append(label, badge);
+        link.addEventListener('click', () => { dialog.close(); });
+        results.appendChild(link);
+      }
+    };
+
+    const openDialog = (): void => {
+      if (dialog.open) return;
+      syncPlaceholder();
+      input.value = '';
+      render('');
+      dialog.showModal();
+      input.focus();
+    };
+
+    document.getElementById('nav-cmdk-btn')?.addEventListener('click', openDialog);
+    input.addEventListener('input', () => render(input.value));
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openDialog();
+      }
+    });
+    window.addEventListener('omni:language-change', syncPlaceholder);
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent): boolean => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOut = false;
+      dialog.addEventListener('pointerdown', (e) => { downOut = outside(e); });
+      dialog.addEventListener('pointerup', (e) => { if (downOut && outside(e)) dialog.close(); });
+    }
+  }
+</script>

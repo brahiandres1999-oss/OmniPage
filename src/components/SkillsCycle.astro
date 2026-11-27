@@ -1,0 +1,122 @@
+---
+import { translations } from '../i18n/translations';
+import { skillsByLang } from '../data/omnispec';
+
+const t = translations.es;
+const stageGroups = [
+  { key: 'skills.stage.1', ids: ['init', 'discuss', 'specify'] },
+  { key: 'skills.stage.2', ids: ['clarify', 'plan', 'tasks'] },
+  { key: 'skills.stage.3', ids: ['implement', 'audit', 'converge'] }
+];
+const initialSkill = skillsByLang.es.init;
+---
+<section class="section-band" id="flujo-skills" data-skills={JSON.stringify(skillsByLang)}>
+  <div class="page-shell space-y-8">
+    <div class="space-y-3">
+      <h2 class="section-title" data-i18n="skills.title">{t['skills.title']}</h2>
+      <p class="lead-copy" data-i18n="skills.lead">{t['skills.lead']}</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] items-start">
+      <div class="space-y-5">
+        {stageGroups.map((group) => (
+          <div class="space-y-2.5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n={group.key}>
+              {t[group.key]}
+            </p>
+            <div class="flex flex-wrap gap-2" role="group" aria-label={t[group.key]}>
+              {group.ids.map((id) => {
+                const skill = skillsByLang.es[id];
+                const selected = id === 'init';
+                return (
+                  <button
+                    type="button"
+                    class="o-pill"
+                    data-skill-btn={id}
+                    aria-pressed={selected ? 'true' : 'false'}
+                  >
+                    <span>{skill.command}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <article
+        id="skill-detail-card"
+        class="rounded-xl border border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))] bg-[rgb(var(--bg-surface-elevated))] p-6 space-y-4"
+        aria-live="polite"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <code id="skill-detail-cmd" class="text-base font-semibold text-[rgb(var(--accent))]">{initialSkill.command}</code>
+          <span id="skill-detail-badge" class="o-badge o-badge-accent">{initialSkill.badge}</span>
+        </div>
+        <p id="skill-detail-purpose" class="body-copy">{initialSkill.purpose}</p>
+        <div class="space-y-2">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="skills.label.outputs">
+            {t['skills.label.outputs']}
+          </p>
+          <div id="skill-detail-outputs" class="flex flex-wrap gap-2">
+            {initialSkill.outputs.map((out) => <code class="o-badge">{out}</code>)}
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-2 border-t border-[rgb(var(--border-rgb)/var(--border-subtle-alpha))]">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[rgb(var(--text-tertiary))]" data-i18n="skills.label.example">
+            {t['skills.label.example']}
+          </p>
+          <blockquote id="skill-detail-example" class="example-quote font-mono text-xs">{initialSkill.example}</blockquote>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getLanguage } from '../scripts/preferences';
+  import type { SkillItem } from '../types';
+
+  const section = document.getElementById('flujo-skills');
+  if (section) {
+    const raw = JSON.parse(section.dataset.skills || '{}') as Record<'es' | 'en', Record<string, SkillItem>>;
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-skill-btn]'));
+    const cmdEl = document.getElementById('skill-detail-cmd');
+    const badgeEl = document.getElementById('skill-detail-badge');
+    const purposeEl = document.getElementById('skill-detail-purpose');
+    const outputsEl = document.getElementById('skill-detail-outputs');
+    const exampleEl = document.getElementById('skill-detail-example');
+
+    let currentSkill = 'init';
+
+    const renderSkill = (skillId: string): void => {
+      const lang = getLanguage();
+      const item = raw[lang]?.[skillId] || raw.es?.[skillId];
+      if (!item || !cmdEl || !badgeEl || !purposeEl || !outputsEl || !exampleEl) return;
+      currentSkill = skillId;
+
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.skillBtn === skillId));
+      }
+
+      cmdEl.textContent = item.command;
+      badgeEl.textContent = item.badge;
+      purposeEl.textContent = item.purpose;
+      exampleEl.textContent = item.example;
+      outputsEl.textContent = '';
+      for (const output of item.outputs) {
+        const code = document.createElement('code');
+        code.className = 'o-badge';
+        code.textContent = output;
+        outputsEl.appendChild(code);
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.skillBtn) renderSkill(btn.dataset.skillBtn);
+      });
+    }
+    window.addEventListener('omni:language-change', () => renderSkill(currentSkill));
+  }
+</script>

@@ -2,100 +2,454 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import DocsNavigation from '../../components/DocsNavigation.astro';
 import CopySnippet from '../../components/CopySnippet.astro';
-import DomainProfiles from '../../components/DomainProfiles.astro';
 import AgentLogo from '../../components/AgentLogo.astro';
 import Icon from '../../components/Icon.astro';
-import DocsNavigation from '../../components/DocsNavigation.astro';
-import { docsNavigation } from '../../data/docs-navigation';
-import { docsSections } from '../../data/docs';
-import { agentsByLang, omniSpecRelease } from '../../data/omnispec';
 import { translations } from '../../i18n/translations';
+import { agentsByLang, installCommand } from '../../data/omnispec';
+import { fitRoutes, mcpToolsList, omniDesignArchetypes } from '../../data/docs';
+
 const t = translations.es;
-const title = (text: string) => text.replace(/^\d+(?:\.\d+)?\.?\s+/, '');
-
-const sectionById = new Map(docsSections.map(section => [section.id, section]));
-const orderedSections = docsNavigation.flatMap(group => group.items)
-  .flatMap(item => sectionById.has(item.id) ? [sectionById.get(item.id)!] : []);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const getCode = (code: unknown, lang: 'es' | 'en') => typeof code === 'object' && code !== null ? (code as Record<string, string>)[lang] : String(code);
+const tEn = translations.en;
+const agentIds = ['antigravity', 'claude', 'cursor', 'codex', 'copilot', 'opencode', 'kilo', 'gemini', 'generic'] as const;
+const docsRepoUrl = 'https://github.com/brahiandres1999-oss/omni-spec/tree/main/docs';
+const repoUrl = 'https://github.com/brahiandres1999-oss/omni-spec';
 ---
-<Layout title="Documentación — OmniSpec" titleEn="Documentation — OmniSpec" description="Guía de OmniSpec: instalación, primer cambio, archivos, integraciones y evidencia." descriptionEn="OmniSpec guide: installation, first change, files, integrations and evidence.">
-<Navbar/>
-<div class="page-shell docs-page-shell">
-  <header class="page-heading docs-heading">
-    <p class="eyebrow">OMNISPEC / {omniSpecRelease.version}</p>
-    <h1 data-i18n="docs.title">{t['docs.title']}</h1>
-    <p class="body-copy" data-i18n="docs.subtitle">{t['docs.subtitle']}</p>
-  </header>
+<Layout title={t['meta.docs.title']} titleEn={tEn['meta.docs.title']} description={t['meta.docs.description']} descriptionEn={tEn['meta.docs.description']}>
+  <Navbar />
+  <main id="main" tabindex="-1" class="page-shell docs-page-shell">
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label={t['docs.nav']} data-i18n-aria="docs.nav">
+        <p class="docs-sidebar-header" data-i18n="docs.nav">{t['docs.nav']}</p>
+        <DocsNavigation />
+      </aside>
 
-  <div class="docs-layout">
-    <aside class="docs-sidebar">
-      <h2 class="docs-sidebar-header" data-i18n="docs.nav">{t['docs.nav']}</h2>
-      <DocsNavigation />
-    </aside>
-    <details class="docs-mobile-nav">
-      <summary data-i18n="docs.nav">{t['docs.nav']}</summary>
-      <DocsNavigation />
-    </details>
+      <div class="prose">
+        <header class="docs-heading">
+          <h1 data-i18n="docs.title">{t['docs.title']}</h1>
+          <p class="lead-copy" data-i18n="docs.subtitle">{t['docs.subtitle']}</p>
+        </header>
 
-    <!-- COLUMNA 2: Contenido Central Técnico -->
-    <main id="main-content" class="prose" tabindex="-1">
-      <div class="docs-shortcuts">
-        {[['terminal','instalacion','Instalar','Install'],['file','estructura','Conocer los archivos','Understand the files'],['checklist','quality-gates','Revisar una entrega','Review a delivery']].map(([icon,id,es,en])=><a href={'#'+id}><Icon name={icon} size={25}/><span data-locale="es">{es}</span><span data-locale="en" hidden>{en}</span><Icon name="arrow" size={16}/></a>)}
-      </div>
+        <details class="docs-mobile-nav">
+          <summary data-i18n="docs.nav">{t['docs.nav']}</summary>
+          <DocsNavigation />
+        </details>
 
-      {orderedSections.map(section => (
-        <section id={section.id} tabindex="-1">
-          {(['es','en'] as const).map(lang => (
-            <div data-locale={lang} hidden={lang==='en'}>
-              <h2>{title(section[lang].title)}</h2>
-              {section[lang].paragraphs.map(p => <p set:html={p}/>)}
+        <div class="docs-shortcuts">
+          <a href="#instalacion">
+            <Icon name="terminal" size={26} />
+            <span data-i18n="docs.shortcuts.1.title">{t['docs.shortcuts.1.title']}</span>
+            <span class="text-xs font-normal text-[rgb(var(--text-secondary))]" data-i18n="docs.shortcuts.1.body">{t['docs.shortcuts.1.body']}</span>
+            <Icon name="arrow" size={16} />
+          </a>
+          <a href="#motores-010">
+            <Icon name="layers" size={26} />
+            <span data-i18n="docs.shortcuts.2.title">{t['docs.shortcuts.2.title']}</span>
+            <span class="text-xs font-normal text-[rgb(var(--text-secondary))]" data-i18n="docs.shortcuts.2.body">{t['docs.shortcuts.2.body']}</span>
+            <Icon name="arrow" size={16} />
+          </a>
+          <a href="#mantenimiento">
+            <Icon name="shield" size={26} />
+            <span data-i18n="docs.shortcuts.3.title">{t['docs.shortcuts.3.title']}</span>
+            <span class="text-xs font-normal text-[rgb(var(--text-secondary))]" data-i18n="docs.shortcuts.3.body">{t['docs.shortcuts.3.body']}</span>
+            <Icon name="arrow" size={16} />
+          </a>
+        </div>
+
+        <section id="instalacion">
+          <h2 data-i18n="docs.nav.install">{t['docs.nav.install']}</h2>
+          <div data-locale="es">
+            <p>
+              OmniSpec <strong>0.10.0</strong> funciona con <strong>Bun &ge; 1.2</strong> o <strong>Node.js &ge; 20</strong> sin dependencias nativas pesadas en tu código fuente. Puedes inicializarlo en modo workspace o como <strong>plugin global de huella cero (~180 KB)</strong> en <code>~/.gemini/config/plugins/omni-spec/</code> para no ensuciar tus repositorios.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              OmniSpec <strong>0.10.0</strong> runs on <strong>Bun &ge; 1.2</strong> or <strong>Node.js &ge; 20</strong> without polluting your build chain. You can initialize local workspace adapters or install the <strong>zero-footprint global plugin (~180 KB)</strong> inside <code>~/.gemini/config/plugins/omni-spec/</code>.
+            </p>
+          </div>
+          <CopySnippet command={`${installCommand} --agent plugin`} />
+          <div class="o-callout">
+            <Icon name="info" size={22} />
+            <div data-locale="es">
+              <strong>Instalación por workspace:</strong> Si tu equipo comparte reglas en Git para Claude Code, Cursor u OpenCode, usa <code>{installCommand} --agent claude</code> (o <code>cursor</code>, <code>opencode</code>, <code>codex</code>, <code>copilot</code>, <code>kilo</code>, <code>gemini</code>).
             </div>
-          ))}
-          {section.commands.map(command => <CopySnippet command={command}/>)}
-          {section.code && (typeof section.code === 'object' ? (
-            (['es','en'] as const).map(lang => <pre tabindex="0" role="region" aria-label={t['docs.code']} data-i18n-aria="docs.code" data-locale={lang} hidden={lang==='en'}><code>{getCode(section.code, lang)}</code></pre>)
-          ) : (
-            <pre tabindex="0" role="region" aria-label={t['docs.code']} data-i18n-aria="docs.code"><code>{section.code}</code></pre>
-          ))}
-          {section.id==='perfiles-catalogo' && <DomainProfiles/>}
-          {section.id==='adaptadores-agentes' && (['es','en'] as const).map(lang => (
-            <dl class="integration-list" data-locale={lang} hidden={lang==='en'}>
-              {Object.entries(agentsByLang[lang]).map(([key,agent]) => (
-                <div>
-                  <dt><AgentLogo agent={key} size={23}/>{agent.title}</dt>
-                  <dd>{agent.desc}</dd>
-                  <dd><strong>{lang==='es'?'Inicio:':'Start:'}</strong> <code>{agent.invocation}</code></dd>
-                  <dd><code>{agent.path}</code></dd>
-                </div>
-              ))}
-            </dl>
-          ))}
+            <div data-locale="en" hidden>
+              <strong>Workspace installation:</strong> When a team shares host adapters via Git for Claude Code, Cursor or OpenCode, run <code>{installCommand} --agent claude</code> (or <code>cursor</code>, <code>opencode</code>, <code>codex</code>, <code>copilot</code>, <code>kilo</code>, <code>gemini</code>).
+            </div>
+          </div>
         </section>
-      ))}
 
-      <section id="mantenimiento" tabindex="-1">
-        <div data-locale="es"><h2>Actualizar una instalación</h2><p>Ejecuta primero el diagnóstico desde la raíz del proyecto. Revisa la propuesta de actualización antes de aplicarla. <code>init</code> prepara una instalación; no migra otra versión.</p></div>
-        <div data-locale="en" hidden><h2>Update an installation</h2><p>Run diagnostics from the project root first. Review the proposed update before applying it. <code>init</code> prepares an installation; it does not migrate another version.</p></div>
-        <CopySnippet command="npx --yes omni-spec doctor"/>
-        <CopySnippet command="npx --yes omni-spec update --dry-run"/>
-        <div data-locale="es"><p>Si la propuesta corresponde a lo que buscas, ejecuta <code>npx --yes omni-spec update</code>. Conserva una copia de tus cambios y revisa los conflictos que indique el CLI; no uses <code>--force</code> como solución automática.</p></div>
-        <div data-locale="en" hidden><p>If the proposal matches your intent, run <code>npx --yes omni-spec update</code>. Keep a copy of your changes and review conflicts reported by the CLI; do not use <code>--force</code> as an automatic fix.</p></div>
-      </section>
+        <section id="quickstart">
+          <h2 data-i18n="docs.nav.quickstart">{t['docs.nav.quickstart']}</h2>
+          <div data-locale="es">
+            <p>
+              Una vez conectado el plugin o el adaptador de tu agente, ejecuta <code>/omni-init</code> (o <code>$omni-init</code> en Codex CLI) dentro de la conversación del repositorio. OmniSpec analizará lenguaje, gestor de paquetes, comandos de test reales y escribirá <code>CONSTITUTION.md</code> junto a <code>specs/project-context.md</code>.
+            </p>
+            <p>
+              A partir de ese momento puedes explorar sin modificar código usando <code>/omni-discuss</code> o iniciar un cambio formal directamente con <code>/omni-specify</code>.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              Once the plugin or host adapter is installed, invoke <code>/omni-init</code> (or <code>$omni-init</code> in Codex CLI) inside the repository session. OmniSpec inspects your stack, test runner and conventions, then records <code>CONSTITUTION.md</code> and <code>specs/project-context.md</code>.
+            </p>
+            <p>
+              From there, investigate without modifying files using <code>/omni-discuss</code> or launch a formal work item directly with <code>/omni-specify</code>.
+            </p>
+          </div>
+          <pre><code>/omni-init
+/omni-specify rediseñar flujo de exportación CSV con validación previa
+/omni-plan
+/omni-tasks
+/omni-implement
+/omni-audit
+/omni-converge</code></pre>
+        </section>
 
-      <section id="recuperacion" tabindex="-1">
-        <div data-locale="es"><h2>Si algo no funciona</h2><ul class="recovery-list"><li><strong>La skill no aparece.</strong> Abre la raíz del proyecto, reinicia la herramienta y pide al agente que lea la ruta que imprimió el instalador. Consulta las <a href="#adaptadores-agentes">rutas de cada integración</a>.</li><li><strong>La instalación se interrumpió.</strong> Ejecuta <code>doctor</code> y revisa <code>update --dry-run</code>. Una salida con error puede dejar escritura parcial.</li><li><strong>Hay otra versión o instalación global.</strong> Comprueba qué CLI y qué instrucciones está leyendo el agente. El plugin global de Antigravity se gestiona por separado.</li><li><strong>Un check falla o expira.</strong> Lee el comando, la carpeta de trabajo y su salida. Corrige la causa y repite la verificación; un fallo no cuenta como evidencia de aprobación.</li><li><strong>No se puede copiar.</strong> Usa la acción «Seleccionar comando» y copia con el teclado. El contenido permanece visible para poder recuperarlo.</li></ul></div>
-        <div data-locale="en" hidden><h2>If something goes wrong</h2><ul class="recovery-list"><li><strong>A skill is missing.</strong> Open the project root, restart your tool and ask the agent to read the path printed by the installer. See the <a href="#adaptadores-agentes">integration paths</a>.</li><li><strong>Installation was interrupted.</strong> Run <code>doctor</code> and review <code>update --dry-run</code>. An error exit may leave partially written files.</li><li><strong>Another version or global install exists.</strong> Check which CLI and instructions the agent reads. The global Antigravity plugin is managed separately.</li><li><strong>A check fails or times out.</strong> Read its command, working directory and output. Fix the cause and verify again; a failure is not approval evidence.</li><li><strong>Copy is unavailable.</strong> Use “Select command” and copy with your keyboard. The content remains visible for recovery.</li></ul></div>
-      </section>
+        <section id="estructura">
+          <h2 data-i18n="docs.nav.structure">{t['docs.nav.structure']}</h2>
+          <div data-locale="es">
+            <p>
+              En <code>0.10.0</code>, el repositorio solo guarda especificaciones legibles y contratos declarativos. El estado operativo sensible —base SQLite FTS5 con grafo AST, llaves HMAC y sesiones Auth Broker— vive fuera del árbol Git bajo <code>~/.omni-spec/projects/&lt;hash&gt;/</code>.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              In <code>0.10.0</code>, your repository holds only readable specs and declarative contracts. Operational runtime state —FTS5 SQLite + AST graph, HMAC signing keys and Auth Broker approvals— lives externally under <code>~/.omni-spec/projects/&lt;hash&gt;/</code>.
+            </p>
+          </div>
+          <pre><code>tu-repositorio/
+├── CONSTITUTION.md
+├── .omni-spec/
+│   └── contracts.json          # Contratos del proyecto (--from)
+└── specs/
+    ├── project-context.md
+    └── 001-nombre-trabajo/
+        ├── spec.md             # Requisitos y criterios EARS
+        ├── plan.md             # Arquitectura + UI &amp; Interaction Design
+        ├── tasks.json          # Tareas trazables con checkIds
+        ├── tasks.md            # Vista legible sincronizada
+        ├── acceptance.json     # Schema v2 (automated / manual)
+        └── verification.md     # Evidencia ejecutada al cierre
 
-      <p class="docs-source"><a class="quiet-link" href="https://github.com/brahiandres1999-oss/omni-spec/tree/v0.9.0/docs"><Icon name="book"/><span data-i18n="docs.source">{t['docs.source']}</span></a></p>
-      <a class="quiet-link" href={base+'/changelog/'} data-i18n="nav.changelog">{t['nav.changelog']}</a>
-    </main>
+~/.omni-spec/projects/&lt;hash&gt;/
+├── memory.db                   # Memoria FTS5 + grafo AST determinista
+├── attestation.key             # Llave local HMAC-SHA256 v4
+└── auth.dat                    # Sesiones y autorizaciones Auth Broker</code></pre>
+        </section>
 
-  </div>
-</div>
-<Footer/>
+        <section id="arquetipos">
+          <h2 data-i18n="docs.nav.archetypes">{t['docs.nav.archetypes']}</h2>
+          <div data-locale="es">
+            <p>
+              OmniSpec clasifica el trabajo en cuatro arquetipos (<code>feature</code>, <code>bugfix</code>, <code>techdebt</code> y <code>rfc</code>) y calcula un puntaje proporcional <strong>FIT v2</strong> para evitar plantillas pesadas en ediciones pequeñas.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              OmniSpec classifies work into four archetypes (<code>feature</code>, <code>bugfix</code>, <code>techdebt</code> and <code>rfc</code>) and computes a proportional <strong>FIT v2</strong> route score so small fixes stay lightweight.
+            </p>
+          </div>
+          <div class="o-table-wrap">
+            <table class="o-table" data-locale="es">
+              <thead>
+                <tr><th>Ruta FIT v2</th><th>Umbral</th><th>Artefactos requeridos</th><th>Cuándo aplica</th></tr>
+              </thead>
+              <tbody>
+                {fitRoutes.map((row) => (
+                  <tr>
+                    <td><strong>{row.route}</strong></td>
+                    <td><code>{row.score}</code></td>
+                    <td>{row.es.artifact}</td>
+                    <td>{row.es.when}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <table class="o-table" data-locale="en" hidden>
+              <thead>
+                <tr><th>FIT v2 Route</th><th>Score</th><th>Required Artifacts</th><th>When it applies</th></tr>
+              </thead>
+              <tbody>
+                {fitRoutes.map((row) => (
+                  <tr>
+                    <td><strong>{row.route}</strong></td>
+                    <td><code>{row.score}</code></td>
+                    <td>{row.en.artifact}</td>
+                    <td>{row.en.when}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="constitucion">
+          <h2 data-i18n="docs.nav.constitution">{t['docs.nav.constitution']}</h2>
+          <div data-locale="es">
+            <p>
+              <code>CONSTITUTION.md</code> establece invariantes que ningún agente puede ignorar: escribir evidencia antes de afirmarla (<em>Write-Before-Speak</em>), respetar autorización explícita en acciones destructivas o publicación remota, y definir explícitamente la <strong>Matriz 4+1 estados</strong> cuando un plan afecta interfaz de usuario.
+            </p>
+            <ul class="recovery-list">
+              <li><strong>Loading:</strong> Esqueletos contextuales sin salto de diseño (CLS = 0).</li>
+              <li><strong>Empty:</strong> Mensaje claro acompañado de acción directa de recuperación o limpieza.</li>
+              <li><strong>Error:</strong> Diagnóstico entendible con botón o mecanismo explícito de reintento.</li>
+              <li><strong>Protected:</strong> Indicación honesta cuando faltan permisos o sesión autorizada.</li>
+              <li><strong>Success:</strong> Vista principal verificada bajo interacción y ancho móvil/escritorio.</li>
+            </ul>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              <code>CONSTITUTION.md</code> locks project invariants no agent can bypass: writing verified code before claiming it (<em>Write-Before-Speak</em>), requiring explicit human gates for destructive or remote actions, and designing every UI around the <strong>4+1 State Matrix</strong>.
+            </p>
+            <ul class="recovery-list">
+              <li><strong>Loading:</strong> Contextual skeletons preserving layout stability (CLS = 0).</li>
+              <li><strong>Empty:</strong> Clear explanation paired with an immediate next action or reset CTA.</li>
+              <li><strong>Error:</strong> Understandable failure feedback with an explicit retry mechanism.</li>
+              <li><strong>Protected:</strong> Honest restricted state when authentication or permissions are missing.</li>
+              <li><strong>Success:</strong> Primary rendered view verified across desktop and mobile viewports.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="flujo">
+          <h2 data-i18n="docs.nav.workflow">{t['docs.nav.workflow']}</h2>
+          <div data-locale="es">
+            <p>El ciclo completo reúne exactamente <strong>9 skills</strong> agrupadas en tres etapas secuenciales:</p>
+            <ul class="recovery-list">
+              <li><strong>1 · Entender:</strong> <code>/omni-init</code> (contexto base), <code>/omni-discuss</code> (explorar sin editar código) y <code>/omni-specify</code> (definir alcance y criterios EARS).</li>
+              <li><strong>2 · Planificar:</strong> <code>/omni-clarify</code> (cerrar ambigüedades), <code>/omni-plan</code> (diseño técnico + Omni-Design grill) y <code>/omni-tasks</code> (desglose en <code>tasks.json</code>).</li>
+              <li><strong>3 · Construir y verificar:</strong> <code>/omni-implement</code> (cambios acotados), <code>/omni-audit</code> (coherencia + UI-Slop Guard) y <code>/omni-converge</code> (evidencia final + cierre HMAC).</li>
+            </ul>
+          </div>
+          <div data-locale="en" hidden>
+            <p>The full workflow organizes <strong>9 skills</strong> into three clear stages:</p>
+            <ul class="recovery-list">
+              <li><strong>1 · Understand:</strong> <code>/omni-init</code> (baseline repo context), <code>/omni-discuss</code> (read-only exploration) and <code>/omni-specify</code> (scoped EARS requirements).</li>
+              <li><strong>2 · Plan:</strong> <code>/omni-clarify</code> (resolve open decisions), <code>/omni-plan</code> (technical blueprint + Omni-Design grill) and <code>/omni-tasks</code> (traceable breakdown in <code>tasks.json</code>).</li>
+              <li><strong>3 · Build &amp; Verify:</strong> <code>/omni-implement</code> (scoped execution), <code>/omni-audit</code> (spec coherence + UI-Slop Guard) and <code>/omni-converge</code> (evidence capture + HMAC closure).</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="quality-gates">
+          <h2 data-i18n="docs.nav.gates">{t['docs.nav.gates']}</h2>
+          <div data-locale="es">
+            <p>
+              En OmniSpec 0.10.0 una auditoría documental no equivale a código verificado. Cada criterio en <code>acceptance.json</code> v2 distingue verificaciones automatizadas (con <code>checkIds</code> ligados a comandos ejecutados) de inspecciones manuales observadas en renderizado o navegador.
+            </p>
+            <p>
+              <strong>Guardian</strong> inspecciona la integridad real de pruebas y el bloque <strong>Human Gates</strong> detiene mutaciones críticas, mientras <code>omni-spec complete &lt;id&gt;</code> sella el historial de verificación mediante atestación <strong>HMAC-SHA256 v4</strong> usando la llave externa en <code>~/.omni-spec/projects/&lt;hash&gt;/attestation.key</code>.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              In OmniSpec 0.10.0 a documentary spec audit never counts as code verification. Each criterion in <code>acceptance.json</code> v2 separates automated checks (binding <code>checkIds</code> to real executed commands) from observed manual interaction and render evidence.
+            </p>
+            <p>
+              <strong>Guardian</strong> checks test integrity and <strong>Human Gates</strong> hold back critical mutations, while <code>omni-spec complete &lt;id&gt;</code> seals closure with an <strong>HMAC-SHA256 v4</strong> attestation backed by <code>~/.omni-spec/projects/&lt;hash&gt;/attestation.key</code>.
+            </p>
+          </div>
+          <pre><code>omni-spec audit 001 --json
+omni-spec verify 001 --json
+omni-spec complete 001 --json</code></pre>
+        </section>
+
+        <section id="motores-010">
+          <h2 data-i18n="docs.nav.engines">{t['docs.nav.engines']}</h2>
+          <div data-locale="es">
+            <p>
+              La versión 0.10.0 consolida tres motores técnicos ejecutables tanto por CLI (<code>--json</code>) como vía MCP:
+            </p>
+            <p>
+              <strong>1. Motor Omni-Design:</strong> Exige seleccionar uno de <strong>6 arquetipos DTCG</strong>, evalúa planes con <strong>8 lentes de diseño</strong> (<code>omni-spec design grill</code>), bloquea contradicciones visuales (<code>UI_DESIGN_CONTRADICTION</code>) y verifica el código contra <strong>14 reglas UI-Slop Guard</strong> (<code>omni-spec design check --json</code>).
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              Version 0.10.0 bundles three technical engines accessible via CLI (<code>--json</code>) and MCP:
+            </p>
+            <p>
+              <strong>1. Omni-Design Engine:</strong> Requires choosing one of <strong>6 DTCG archetypes</strong>, evaluates plans through <strong>8 design lenses</strong> (<code>omni-spec design grill</code>), rejects inconsistent directions (<code>UI_DESIGN_CONTRADICTION</code>) and audits markup/CSS against <strong>14 UI-Slop Guard rules</strong> (<code>omni-spec design check --json</code>).
+            </p>
+          </div>
+
+          <div class="o-table-wrap">
+            <table class="o-table" data-locale="es">
+              <thead><tr><th>Arquetipo DTCG</th><th>Enfoque visual</th></tr></thead>
+              <tbody>
+                {omniDesignArchetypes.map((a) => (
+                  <tr><td><code>{a.label}</code></td><td>{a.focusEs}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <table class="o-table" data-locale="en" hidden>
+              <thead><tr><th>DTCG Archetype</th><th>Visual focus</th></tr></thead>
+              <tbody>
+                {omniDesignArchetypes.map((a) => (
+                  <tr><td><code>{a.label}</code></td><td>{a.focusEn}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div data-locale="es">
+            <p>
+              <strong>2. Cartografía AST en SQLite:</strong> Construye el grafo de dependencias del código dentro de <code>memory.db</code> para responder <code>blast-radius</code> en ~55 ms sin mantener archivos JSON voluminosos en el repo.
+            </p>
+            <p>
+              <strong>3. Servidor MCP de 7 herramientas:</strong> Expone búsqueda híbrida FTS5, registro de decisiones, blast-radius y trabajo activo directamente al agente sin lecturas repetidas de archivos.
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              <strong>2. SQLite AST Cartography:</strong> Stores the deterministic symbol and dependency graph inside <code>memory.db</code> to answer <code>blast-radius</code> in ~55 ms without checking bulky JSON maps into Git.
+            </p>
+            <p>
+              <strong>3. 7-Tool MCP Server:</strong> Exposes FTS5 memory search, decision logging, blast-radius analysis and active spec status straight to host agents.
+            </p>
+          </div>
+
+          <div class="o-table-wrap">
+            <table class="o-table" data-locale="es">
+              <thead><tr><th>Herramienta MCP</th><th>Propósito</th></tr></thead>
+              <tbody>
+                {mcpToolsList.map((tool) => (
+                  <tr><td><code>{tool.name}</code></td><td>{tool.descEs}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <table class="o-table" data-locale="en" hidden>
+              <thead><tr><th>MCP Tool</th><th>Purpose</th></tr></thead>
+              <tbody>
+                {mcpToolsList.map((tool) => (
+                  <tr><td><code>{tool.name}</code></td><td>{tool.descEn}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="perfil-contratos">
+          <h2 data-i18n="docs.nav.profile">{t['docs.nav.profile']}</h2>
+          <div data-locale="es">
+            <p>
+              A diferencia de versiones antiguas con perfiles sectoriales rígidos, OmniSpec 0.10.0 trabaja con un único perfil universal <code>--profile general</code> complementado por contratos declarativos locales en <code>.omni-spec/contracts.json</code>.
+            </p>
+            <p>
+              Puedes extraer automáticamente endpoints, esquemas y límites desde tus fuentes existentes usando <code>omni-spec init --profile general --from &lt;archivo&gt;</code>. Las sesiones de aprobación y credenciales de ejecución quedan aisladas en el <strong>Auth Broker</strong> externo (<code>auth.dat</code>).
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              Instead of fixed industry presets, OmniSpec 0.10.0 standardizes on a single universal <code>--profile general</code> paired with per-project contracts inside <code>.omni-spec/contracts.json</code>.
+            </p>
+            <p>
+              Extract routes, schemas and invariants from existing files using <code>omni-spec init --profile general --from &lt;file&gt;</code>, while approvals and session state remain isolated inside the external <strong>Auth Broker</strong> (<code>auth.dat</code>).
+            </p>
+          </div>
+          <div class="o-accordion">
+            <details open>
+              <summary data-locale="es">Perfil general (--profile general) + .omni-spec/contracts.json</summary>
+              <summary data-locale="en" hidden>General profile (--profile general) + .omni-spec/contracts.json</summary>
+              <div class="o-accordion-body">
+                <p data-locale="es">
+                  Define reglas de build, tests, convenciones de UI, restricciones de publicación o despliegue y contratos de API en un único archivo versionable sin acoplar el motor a sectores cerrados.
+                </p>
+                <p data-locale="en" hidden>
+                  Captures build commands, test suites, UI contracts, publishing limits and API schemas in one repository-local file without locking projects into rigid domain presets.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="adaptadores-agentes">
+          <h2 data-i18n="docs.nav.adapters">{t['docs.nav.adapters']}</h2>
+          <div data-locale="es">
+            <p>
+              Cada anfitrión recibe rutas idiomáticas de skills, reglas y configuración MCP automática (en los 7 hosts con soporte nativo MCP). Todos reconocen <code>/omni-init</code> (<code>$omni-init</code> en Codex CLI).
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              Each host agent receives idiomatic skill paths, instruction files and automatic MCP wiring (across all 7 MCP-capable hosts). Every host supports <code>/omni-init</code> (<code>$omni-init</code> in Codex CLI).
+            </p>
+          </div>
+          <dl class="integration-list" data-locale="es">
+            {agentIds.map((id) => {
+              const item = agentsByLang.es[id];
+              return (
+                <div>
+                  <dt><AgentLogo agent={id} size={20} /><span>{item.name}</span></dt>
+                  <dd>
+                    <code>{item.command}</code> · Skills: <code>{item.skillsPath}</code> · Reglas: <code>{item.rulesPath}</code> · MCP: <code>{item.mcpPath}</code>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+          <dl class="integration-list" data-locale="en" hidden>
+            {agentIds.map((id) => {
+              const item = agentsByLang.en[id];
+              return (
+                <div>
+                  <dt><AgentLogo agent={id} size={20} /><span>{item.name}</span></dt>
+                  <dd>
+                    <code>{item.command}</code> · Skills: <code>{item.skillsPath}</code> · Rules: <code>{item.rulesPath}</code> · MCP: <code>{item.mcpPath}</code>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+
+        <section id="mantenimiento">
+          <h2 data-i18n="docs.nav.maintenance">{t['docs.nav.maintenance']}</h2>
+          <div data-locale="es">
+            <p>
+              Mantén tu instalación al día o limpia carpetas heredadas de versiones <code>0.8.x / 0.9.x</code> sin perder tus especificaciones actuales:
+            </p>
+          </div>
+          <div data-locale="en" hidden>
+            <p>
+              Keep installations healthy or retire legacy folders from older <code>0.8.x / 0.9.x</code> versions without removing current specifications:
+            </p>
+          </div>
+          <CopySnippet command="npx --yes omni-spec doctor --json" />
+          <CopySnippet command="npx --yes omni-spec update" />
+          <CopySnippet command="npx --yes omni-spec clean --dry-run" />
+        </section>
+
+        <section id="recuperacion">
+          <h2 data-i18n="docs.nav.recovery">{t['docs.nav.recovery']}</h2>
+          <ul class="recovery-list" data-locale="es">
+            <li><strong>El agente no encuentra <code>omni-spec</code> en PATH:</strong> Ejecuta el CLI mediante <code>node ~/.gemini/config/plugins/omni-spec/bin/omni-spec.mjs</code> o re-ejecuta <code>npx --yes omni-spec doctor</code> para inspeccionar el binario enlazado.</li>
+            <li><strong>Contexto desactualizado tras un refactor grande:</strong> Ejecuta <code>omni-spec cartography</code> y luego <code>omni-spec context-record</code> antes de volver a invocar <code>/omni-plan</code>.</li>
+            <li><strong>Bloqueo en <code>design check</code>:</strong> Revisa el código de regla devuelto en JSON (por ejemplo <code>UI_NON_COMPOSITOR_ANIMATION</code> o <code>UI_FOCUS_SUPPRESSED</code>) y corrige CSS/markup antes de reauditar.</li>
+            <li><strong>Restos de migración antigua en <code>specs/</code>:</strong> Corre primero <code>omni-spec clean --dry-run</code> para revisar rutas obsoletas y confirma luego con <code>--apply</code>.</li>
+          </ul>
+          <ul class="recovery-list" data-locale="en" hidden>
+            <li><strong>Host agent cannot find <code>omni-spec</code> on PATH:</strong> Run the CLI directly via <code>node ~/.gemini/config/plugins/omni-spec/bin/omni-spec.mjs</code> or diagnose your environment with <code>npx --yes omni-spec doctor</code>.</li>
+            <li><strong>Stale context after a broad refactor:</strong> Refresh the SQLite AST graph with <code>omni-spec cartography</code> and update memory using <code>omni-spec context-record</code> before running <code>/omni-plan</code>.</li>
+            <li><strong><code>design check</code> gate failure:</strong> Inspect the reported rule ID in JSON output (such as <code>UI_NON_COMPOSITOR_ANIMATION</code> or <code>UI_FOCUS_SUPPRESSED</code>) and fix the offending style or element.</li>
+            <li><strong>Legacy <code>specs/</code> remnants after upgrading:</strong> Preview removable artifacts with <code>omni-spec clean --dry-run</code> before applying cleanup via <code>--apply</code>.</li>
+          </ul>
+        </section>
+
+        <div class="docs-source">
+          <span class="small-note">OmniSpec v0.10.0 · <code>omni-spec</code> CLI &amp; MCP</span>
+          <div class="flex flex-wrap gap-4">
+            <a class="quiet-link" href={docsRepoUrl} target="_blank" rel="noreferrer" data-i18n="docs.source">{t['docs.source']}</a>
+            <a class="quiet-link" href={repoUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
 </Layout>
 
 <script>

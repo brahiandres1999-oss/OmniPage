@@ -1,12 +1,32 @@
 ---
 import { translations } from '../i18n/translations';
+import { faqsByLang } from '../data/omnispec';
+
 const t = translations.es;
 ---
-<section id="faq" class="section-space">
-  <div class="page-shell faq-grid">
-    <div><p class="eyebrow" data-i18n="faq.eyebrow">{t['faq.eyebrow']}</p><h2 class="section-title" data-i18n="faq.title">{t['faq.title']}</h2></div>
-    <div class="faq-list">
-      {[1,2,3,4,5,6,7,8].map(index => <details><summary><span data-i18n={'faq.q' + index}>{t['faq.q' + index]}</span><span class="disclosure-icon" aria-hidden="true">+</span></summary><p class="body-copy" data-i18n={'faq.a' + index}>{t['faq.a' + index]}</p></details>)}
+<section class="section-band" id="faq">
+  <div class="page-shell space-y-8">
+    <div class="space-y-3">
+      <h2 class="section-title" data-i18n="faq.title">{t['faq.title']}</h2>
+      <p class="lead-copy" data-i18n="faq.lead">{t['faq.lead']}</p>
+    </div>
+
+    <div class="o-accordion" data-locale="es">
+      {faqsByLang.es.map((item, idx) => (
+        <details open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p class="o-accordion-body">{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="o-accordion" data-locale="en" hidden>
+      {faqsByLang.en.map((item, idx) => (
+        <details open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p class="o-accordion-body">{item.a}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>

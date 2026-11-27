@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { translations } from '../i18n/translations';
+const t = translations.es;
+---
+<section class="section-band" id="pilares">
+  <div class="page-shell space-y-8">
+    <div class="space-y-3">
+      <h2 class="section-title" data-i18n="pillars.title">{t['pillars.title']}</h2>
+      <p class="lead-copy" data-i18n="pillars.lead">{t['pillars.lead']}</p>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="pillar-card">
+        <Icon name="file-check" size={28} class="pillar-icon" />
+        <h3 class="text-lg font-semibold tracking-tight mb-2" data-i18n="pillars.1.title">{t['pillars.1.title']}</h3>
+        <p class="body-copy" data-i18n="pillars.1.body">{t['pillars.1.body']}</p>
+      </article>
+
+      <article class="pillar-card">
+        <Icon name="pencil-ruler" size={28} class="pillar-icon" />
+        <h3 class="text-lg font-semibold tracking-tight mb-2" data-i18n="pillars.2.title">{t['pillars.2.title']}</h3>
+        <p class="body-copy" data-i18n="pillars.2.body">{t['pillars.2.body']}</p>
+      </article>
+
+      <article class="pillar-card">
+        <Icon name="database" size={28} class="pillar-icon" />
+        <h3 class="text-lg font-semibold tracking-tight mb-2" data-i18n="pillars.3.title">{t['pillars.3.title']}</h3>
+        <p class="body-copy" data-i18n="pillars.3.body">{t['pillars.3.body']}</p>
+      </article>
+
+      <article class="pillar-card">
+        <Icon name="shield-check" size={28} class="pillar-icon" />
+        <h3 class="text-lg font-semibold tracking-tight mb-2" data-i18n="pillars.4.title">{t['pillars.4.title']}</h3>
+        <p class="body-copy" data-i18n="pillars.4.body">{t['pillars.4.body']}</p>
+      </article>
+    </div>
+  </div>
+</section>

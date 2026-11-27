@@ -3,18 +3,22 @@ import '../styles/global.css';
 import '@fontsource-variable/albert-sans/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import BackToTop from '../components/BackToTop.astro';
+import CommandSearch from '../components/CommandSearch.astro';
+
 interface Props {
   title?: string;
   titleEn?: string;
   description?: string;
   descriptionEn?: string;
 }
+
 const {
-  title = 'OmniSpec 0.9.0 — Motor Universal de Ingeniería Agéntica',
-  titleEn = 'OmniSpec 0.9.0 — Universal Agentic Engineering Engine',
-  description = 'Supera la burocracia documental del SDD tradicional. Motor Universal de Ingeniería Agéntica con contratos proporcionales (FIT v2), cartografía AST de dependencias, memoria SQLite FTS5 externa y verificación criptográfica HMAC.',
-  descriptionEn = 'Transcend traditional SDD documentation bureaucracy. Universal Agentic Engineering Engine with proportional contracts (FIT v2), polyglot AST dependency cartography, zero-footprint external SQLite FTS5 memory, and HMAC cryptographic verification.'
+  title = 'OmniSpec — Motor Universal de Ingeniería Agéntica',
+  titleEn = 'OmniSpec — Universal Agentic Engineering Engine',
+  description = 'Alinea a tus agentes antes de cambiar código. Contratos proporcionales FIT v2, cartografía AST, memoria SQLite FTS5 externa, Omni-Design y verificación HMAC-SHA256.',
+  descriptionEn = 'Align your agents before changing code. Proportional FIT v2 contracts, polyglot AST cartography, external SQLite FTS5 memory, Omni-Design and HMAC-SHA256 verification.'
 } = Astro.props;
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const siteUrl = Astro.site!.toString().replace(/\/$/, '');
 const language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
@@ -31,7 +35,7 @@ const bannerUrl = siteUrl + base + '/assets/og-banner.png';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#232220" />
     <title>{language === 'en' ? titleEn : title}</title>
     <meta name="description" content={language === 'en' ? descriptionEn : description} />
     <link rel="canonical" href={currentUrl} />
@@ -61,9 +65,10 @@ const bannerUrl = siteUrl + base + '/assets/og-banner.png';
     <meta name="twitter:image" content={bannerUrl} />
   </head>
   <body id="top" data-title-es={title} data-title-en={titleEn} data-description-es={description} data-description-en={descriptionEn}>
-    <a class="skip-link" href="#main-content" data-i18n="skip">Saltar al contenido</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
     <slot />
     <BackToTop />
+    <CommandSearch />
     <script>import '../scripts/preferences';</script>
   </body>
 </html>

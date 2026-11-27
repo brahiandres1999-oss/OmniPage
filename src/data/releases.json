@@ -1,194 +1,92 @@
-[
-    {
-        "version": "v0.9.0",
-        "date": "2026-11-11",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.9.0",
-        "preview": false,
-        "title": {
-            "es": "Lanzamiento Oficial: Motor Universal de Ingeniería Agéntica, Cartografía y Memoria SQLite",
-            "en": "Official Release: Universal Agentic Engineering Engine, Cartography and SQLite Memory"
-        },
-        "description": {
-            "es": "OmniSpec 0.9.0 trasciende el paradigma documental hacia el Motor Universal de Ingeniería Agéntica. Introduce Cartografía estática de código con análisis de Blast Radius antes de editar, memoria relacional persistente SQLite FTS5 (memory.db) sin ensuciar Git con servidor MCP nativo, gobernanza preventiva Omni-Guardian con atestación HMAC y circuit breaker, Rutas Proporcionales (Light, Standard, Full con FIT v2), la regla constitucional Write-Before-Speak y clarificación consciente de fase.",
-            "en": "OmniSpec 0.9.0 transcends document-centric paradigms into the Universal Agentic Engineering Engine. Introduces static code Cartography with Blast Radius impact analysis before editing, persistent relational SQLite FTS5 memory (memory.db) without polluting Git and native MCP server, Omni-Guardian pre-commit governance with HMAC attestation and circuit breaker, Proportional Routes (Light, Standard, Full via FIT v2), the Write-Before-Speak constitutional rule, and phase-aware clarification."
-        },
-        "highlights": {
-            "es": [
-                "Memoria Externa Unificada & Servidor MCP: Almacén relacional SQLite FTS5 externo fuera del repositorio (%LOCALAPPDATA%\\OmniSpec\\workspaces\\<id>\\memory.db) y servidor MCP stdio (omni-spec mcp) que erradican la amnesia entre sesiones sin contaminar Git (Modo Zero-Footprint).",
-                "Cartografía de Código Políglota & Blast Radius: Lexer DFA pushdown y resolvedor de dependencias multi-lenguaje (JS/TS, Python, Go, Rust, Java) que calculan matemáticamente el radio de impacto antes de editar.",
-                "Gobernanza Omni-Guardian & Confinamiento: Ejecución segura sin shell (spawn con shell: false), lista blanca de binarios autorizados, hook pre-commit y broker de autenticación DPAPI seguro.",
-                "Verificación Criptográfica HMAC & Hollow-Guard: Firma criptográfica HMAC-SHA256 de registros de verificación v4 y guardián estricto contra pruebas vacías o con aserciones tautológicas.",
-                "Concurrencia Multi-Agente & Swarms: Cerrojo mutex de Lamport (manifest.lock), Circuit Breaker contra bucles y desbordamiento de tokens, y subagente omni-auditor para enjambres colaborativos.",
-                "Rutas Proporcionales (FIT v2): Triaje determinista en rutas Light (quirúrgica, 0 overhead burocrático), Standard y Full para adaptar el rigor documental al impacto real del cambio.",
-                "Regla Constitucional Write-Before-Speak: Prohibición estricta de afirmar modificaciones sin llamar a herramientas o diferir cambios acordados al código posterior.",
-                "Protocolo Consciente de Fase en /omni-clarify: Confirmación interactiva de cambios con lista explícita de archivos existentes y auditoría obligatoria a 0 errores."
-            ],
-            "en": [
-                "Unified External Memory & MCP Server: External relational SQLite FTS5 store outside repository (%LOCALAPPDATA%\\OmniSpec\\workspaces\\<id>\\memory.db) and stdio MCP server (omni-spec mcp) eliminating session amnesia without Git pollution (Zero-Footprint mode).",
-                "Polyglot AST Cartography & Blast Radius: Pushdown DFA lexer and multi-language dependency resolver (JS/TS, Python, Go, Rust, Java) computing mathematical impact radius before editing.",
-                "Omni-Guardian Governance & Confinement: Shell-free execution (spawn with shell: false), allowed binary whitelist, pre-commit hook, and secure DPAPI auth broker.",
-                "Cryptographic HMAC Verification & Hollow-Guard: HMAC-SHA256 signatures on v4 verification records and strict guard against empty tests or tautological assertions.",
-                "Multi-Agent Concurrency & Swarms: Lamport bakery mutex (manifest.lock), Circuit Breaker bounding loops and token spend, and omni-auditor subagent for collaborative swarms.",
-                "Proportional Routes (FIT v2): Deterministic ceremony triage into Light (surgical, zero bureaucratic overhead), Standard, and Full routes matching actual change risk.",
-                "Write-Before-Speak Constitutional Rule: Strict prohibition against claiming edits exist before tool execution or deferring agreed requirements to code.",
-                "Phase-Aware /omni-clarify Protocol: Interactive confirmation listing exact existing target files and mandatory zero-error audit gate."
-            ]
-        }
+{
+  "upcoming": {
+    "version": "0.10.1",
+    "channel": "in-preparation",
+    "es": {
+      "badge": "En preparación",
+      "title": "Parche de estabilización y ergonomía CLI",
+      "summary": "Ajustes posteriores a 0.10.0 enfocados en mensajería de diagnóstico, caché del visor AST y detección automática en espacios multi-repo."
     },
-    {
-        "version": "v0.8.1",
-        "date": "2026-10-30",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.8.1",
-        "preview": false
-    },
-    {
-        "version": "v0.8.0",
-        "date": "2026-10-30",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.8.0",
-        "preview": false,
-        "title": {
-            "es": "Lanzamiento Oficial Estable: Gobernanza Multimodal, MDD y Ecosistema de 10 Agentes",
-            "en": "Official Stable Release: Multimodal Governance, MDD and 10-Agent Ecosystem"
-        },
-        "description": {
-            "es": "OmniSpec 0.8.0 consolida el estándar de Desarrollo Guiado por Especificaciones (SDD) con cero dependencias en runtime (dependencies: {}). Introduce el Pilar 6 (Memory Distillation Driven) para reducir más del 70% del consumo de tokens, compatibilidad nativa con Bun (bunx, locks textuales), soporte bidireccional gestionado en CLAUDE.md y AGENTS.md, y el protocolo Zero-Slop Guard con matriz de 4 estados obligatorios de interfaz.",
-            "en": "OmniSpec 0.8.0 solidifies the Spec-Driven Development (SDD) standard with zero runtime dependencies (dependencies: {}). It introduces Pillar 6 (Memory Distillation Driven) to cut token consumption by over 70%, native Bun compatibility (bunx, textual locks), bidirectional managed sync in CLAUDE.md and AGENTS.md, and the Zero-Slop Guard protocol with the mandatory 4-state UI matrix."
-        },
-        "highlights": {
-            "es": [
-                "FinOps de Contexto (Pilar 6 - MDD): Reducción de más del 70% en tokens por turno mediante destilación evolutiva en 5 épocas y presupuestos explícitos en CLI (context-check).",
-                "Ecosistema de 10 Agentes Soportados: Adaptadores de primera clase para Antigravity, Claude Code (sincronización gestionada en CLAUDE.md), Cursor, Codex ($omni-init), Copilot, Kilo, OpenCode, Gemini CLI y Generic.",
-                "Compatibilidad con Bun y Tooling Moderno: Ejecución desatendida vía bunx omni-spec, soporte de locks textuales (bun.lock) y binarios (bun.lockb), y Python moderno (uv.lock).",
-                "Zero-Slop Guard & Matriz de 4 Estados de UI: Erradicación de clichés visuales de IA, criterios de aceptación EARS y la matriz obligatoria (Loading, Empty, Error, Protected) con kits modernos (shadcn, radix).",
-                "Triaje Dinámico de Ceremonia: Modo quirúrgico create --light para intervenciones de 1 a 3 archivos sin burocracia, escalando automáticamente a standard o full según riesgo."
-            ],
-            "en": [
-                "Context FinOps (Pillar 6 - MDD): Over 70% token savings per turn through evolutionary 5-epoch distillation and explicit CLI budgets (context-check).",
-                "10-Agent Ecosystem: First-class adapters for Antigravity, Claude Code (managed CLAUDE.md sync), Cursor, Codex ($omni-init), Copilot, Kilo, OpenCode, Gemini CLI and Generic.",
-                "Bun & Modern Tooling: Headless bunx omni-spec execution, textual and binary locks (bun.lock / bun.lockb), and modern Python tooling (uv.lock).",
-                "Zero-Slop Guard & 4-State UI Matrix: Eradication of AI visual clichés, EARS criteria, and the mandatory 4-state UI matrix (Loading, Empty, Error, Protected) with modern kits (shadcn, radix).",
-                "Dynamic Ceremony Triage: Surgical create --light workflow for 1-to-3 file changes, auto-escalating to standard or full based on risk."
-            ]
-        }
-    },
-    {
-        "version": "v0.8.0-preview.3",
-        "date": "2026-10-29",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.8.0-preview.3",
-        "preview": true,
-        "description": {
-            "es": "Validación de locks textuales de Bun (v1.2+), tooling moderno de Python (uv.lock), frameworks Astro y Svelte, y guardia de runtime sin falsos positivos.",
-            "en": "Validation of textual Bun locks (v1.2+), modern Python tooling (uv.lock), Astro and Svelte frameworks, and false-positive-free runtime guards."
-        }
-    },
-    {
-        "version": "v0.8.0-preview.2",
-        "date": "2026-10-29",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.8.0-preview.2",
-        "preview": true,
-        "description": {
-            "es": "Estandarización de criterios de aceptación con sintaxis EARS, protocolo Zero-Slop Guard y desacoplamiento total de dependencias de interfaz externas.",
-            "en": "Acceptance criteria standardization with EARS syntax, Zero-Slop Guard protocol, and complete decoupling of external UI dependencies."
-        }
-    },
-    {
-        "version": "v0.8.0-preview.1",
-        "date": "2026-10-28",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.8.0-preview.1",
-        "preview": true,
-        "description": {
-            "es": "Introducción del triaje dinámico de ceremonias (--light, --preset), soporte de perfiles regulatorios y telemetría de contexto.",
-            "en": "Introduction of dynamic ceremony triage (--light, --preset), regulatory profile support, and context telemetry."
-        }
-    },
-    {
-        "version": "v0.7.0-preview.2",
-        "date": "2026-10-24",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.7.0-preview.2",
-        "preview": true,
-        "description": {
-            "es": "Paridad de reglas de exclusión globstar con Git y refinamiento del motor de ignorados multiplataforma (Windows/Linux).",
-            "en": "Git globstar pattern parity and cross-platform ignore engine refinement (Windows/Linux)."
-        }
-    },
-    {
-        "version": "v0.6.1",
-        "date": "2026-10-21",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.6.1",
-        "preview": false,
-        "description": {
-            "es": "Empaquetado oficial del plugin de Google Antigravity (~540 KB) con subagente auditor independiente y constitución always_on.",
-            "en": "Official Google Antigravity plugin bundle (~540 KB) with standalone auditor subagent and always_on constitution."
-        }
-    },
-    {
-        "version": "v0.6.0",
-        "date": "2026-10-21",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.6.0",
-        "preview": false,
-        "description": {
-            "es": "Primer soporte de subagentes delegados con políticas de ejecución sandboxeadas y arquitectura de plugins.",
-            "en": "Initial support for delegated subagents with sandboxed execution policies and plugin architecture."
-        }
-    },
-    {
-        "version": "v0.5.1",
-        "date": "2026-10-20",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.5.1",
-        "preview": false,
-        "description": {
-            "es": "Aislamiento del runtime local en specs/.omni/runtime/ ignorado por Git, con restauración automática vía update.",
-            "en": "Local runtime isolation under Git-ignored specs/.omni/runtime/ with automated restore via update."
-        }
-    },
-    {
-        "version": "v0.5.0",
-        "date": "2026-10-18",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.5.0",
-        "preview": false,
-        "description": {
-            "es": "Implementación del algoritmo de calibración Spec Fit (v1) para dimensionar el rigor documental según alcance.",
-            "en": "Implementation of the Spec Fit (v1) calibration algorithm to size documentation ceremony to scope."
-        }
-    },
-    {
-        "version": "v0.5.0-rc.1",
-        "date": "2026-10-18",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.5.0-rc.1",
-        "preview": true,
-        "description": {
-            "es": "Primera versión candidata del motor de verificación determinista y snapshot de evidencia criptográfica.",
-            "en": "First release candidate of the deterministic verification engine and cryptographic evidence snapshot."
-        }
-    },
-    {
-        "version": "v0.4.0",
-        "date": "2026-10-20",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.4.0",
-        "preview": false,
-        "description": {
-            "es": "Introducción de los cuatro arquetipos formales de trabajo: feature, bugfix, debt y rfc con artefactos dedicados.",
-            "en": "Introduction of four formal work archetypes: feature, bugfix, debt, and rfc with dedicated artifacts."
-        }
-    },
-    {
-        "version": "v0.3.1",
-        "date": "2026-10-16",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.3.1",
-        "preview": false,
-        "description": {
-            "es": "Génesis del estándar: contratos Markdown iniciales y primeras pruebas de verificación determinista.",
-            "en": "Genesis of the standard: early Markdown contracts and deterministic verification tests."
-        }
-    },
-    {
-        "version": "v0.3.0",
-        "date": "2026-10-16",
-        "url": "https://github.com/brahiandres1999-oss/omni-spec/releases/tag/v0.3.0",
-        "preview": false,
-        "description": {
-            "es": "Prototipo fundacional de especificaciones ejecutables gobernadas dentro del repositorio Git.",
-            "en": "Foundational prototype of executable specifications governed within the Git repository."
-        }
+    "en": {
+      "badge": "In preparation",
+      "title": "Stabilization & CLI ergonomics patch",
+      "summary": "Follow-up refinements to 0.10.0 focused on clearer diagnostic hints, AST query caching and multi-root workspace detection."
     }
-]
+  },
+  "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-11-26",
+      "channel": "latest",
+      "tag": "v0.10.0",
+      "es": {
+        "title": "Omni-Design, Cartografía AST SQLite, Plugin Huella Cero y HMAC v4",
+        "summary": "Refactorización mayor del motor: diseño verificable sin AI slop, perfil general único con contracts.json, memoria externa en SQLite y firma criptográfica en cierre.",
+        "highlights": [
+          "Modo plugin global de huella cero (~180 KB vía --agent plugin) y soporte oficial para OpenCode (/omni-init).",
+          "Omni-Design Engine: 6 arquetipos DTCG, UI-Slop Guard de 14 reglas, 8 lentes de revisión (design grill) y Matriz 4+1 estados.",
+          "Cartografía AST determinista y memoria FTS5 movidas a ~/.omni-spec/projects/<hash>/memory.db (blast-radius en ~55 ms).",
+          "Unificación al perfil general + .omni-spec/contracts.json (--from), Auth Broker externo (auth.dat) y atestación HMAC-SHA256 v4.",
+          "Servidor MCP con 7 herramientas en 7 hosts compatibles y comando omni-spec clean para retirar artefactos de versiones previas."
+        ]
+      },
+      "en": {
+        "title": "Omni-Design, SQLite AST Cartography, Zero-Footprint Plugin & HMAC v4",
+        "summary": "Major engine overhaul: anti-slop UI verification, unified general profile with contracts.json, external SQLite memory and cryptographic closure signing.",
+        "highlights": [
+          "Zero-footprint global plugin mode (~180 KB via --agent plugin) plus official OpenCode adapter support (/omni-init).",
+          "Omni-Design Engine: 6 DTCG archetypes, 14-rule UI-Slop Guard, 8 evaluation lenses (design grill) and 4+1 state matrix.",
+          "Deterministic AST cartography and FTS5 project memory stored externally in ~/.omni-spec/projects/<hash>/memory.db (~55 ms blast-radius).",
+          "Unified general profile + .omni-spec/contracts.json (--from), external Auth Broker (auth.dat) and HMAC-SHA256 v4 attestation.",
+          "7-tool MCP server auto-configured across 7 hosts and omni-spec clean command to retire legacy workspace layouts."
+        ]
+      }
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-11-12",
+      "channel": "previous",
+      "tag": "v0.9.0",
+      "es": {
+        "title": "Arquetipos FIT, Guardian, CLI JSON y adaptadores iniciales",
+        "summary": "Consolidó los cuatro arquetipos de trabajo, compuertas automáticas con salida --json, checks Guardian y el ciclo completo de 9 skills.",
+        "highlights": [
+          "Introducción de los cuatro arquetipos: feature, bugfix, techdebt y rfc con reglas proporcionales.",
+          "Validación EARS estructurada en spec.md y verificaciones ejecutables en acceptance.json.",
+          "Integración de Guardian para exigir salida real de pruebas antes de aprobar implementaciones.",
+          "Soporte multi-agente con generación automática de reglas y skills por anfitrión."
+        ]
+      },
+      "en": {
+        "title": "FIT Archetypes, Guardian Gates, JSON CLI & Initial Host Adapters",
+        "summary": "Consolidated the four typed work archetypes, deterministic --json CLI gates, Guardian validation and the 9-skill engineering loop.",
+        "highlights": [
+          "Introduced typed work archetypes: feature, bugfix, techdebt and rfc with proportional scope.",
+          "Structured EARS acceptance syntax inside spec.md paired with executable checks in acceptance.json.",
+          "Added Guardian verification checks requiring real command output before implementation sign-off.",
+          "Added multi-agent adapter generation for host rules and skill directories."
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "tag": "v0.8.0",
+      "date": "2026-10-20",
+      "es": { "title": "Ciclo de 9 skills y especificación viva en repo", "note": "Separación explícita de Entender (/omni-discuss, /omni-specify), Planificar y Verificar." },
+      "en": { "title": "9-skill workflow & living repo specs", "note": "Explicit split between Understand (/omni-discuss, /omni-specify), Plan and Verify phases." }
+    },
+    {
+      "tag": "v0.6.0",
+      "date": "2026-09-14",
+      "es": { "title": "Constitución del proyecto y validación por lotes", "note": "Primera versión de CONSTITUTION.md y auditoría documental automatizada." },
+      "en": { "title": "Project Constitution & batch audit", "note": "Initial CONSTITUTION.md protocol and deterministic specification audit." }
+    },
+    {
+      "tag": "v0.4.0",
+      "date": "2026-08-05",
+      "es": { "title": "Lanzamiento inicial en npm como omni-spec", "note": "Instalador npx omni-spec init y plantillas Markdown base." },
+      "en": { "title": "Initial npm release as omni-spec", "note": "First npx omni-spec init installer and baseline Markdown templates." }
+    }
+  ]
+}

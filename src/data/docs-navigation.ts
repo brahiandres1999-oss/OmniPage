@@ -1,35 +1,54 @@
-/** Reading order shared by the documentation index and its content. IDs are stable public anchors. */
-export const docsNavigation = [
-  { es: 'Primeros pasos', en: 'Getting started', items: [
-    { id: 'intro', es: 'Qué es OmniSpec', en: 'What is OmniSpec' },
-    { id: 'instalacion', es: 'Instalación', en: 'Installation' },
-    { id: 'quickstart', es: 'Tu primer proyecto', en: 'Your first project' },
-  ] },
-  { es: 'Arquitectura', en: 'Architecture', items: [
-    { id: 'estructura', es: 'Archivos del proyecto', en: 'Project files' },
-    { id: 'constitucion', es: 'Constitución', en: 'Constitution' },
-    { id: 'arquetipos', es: 'Tipos de trabajo y rutas FIT', en: 'Work types and FIT routes' },
-    { id: 'memoria-cartografia', es: 'Memoria y cartografía', en: 'Memory and cartography' },
-  ] },
-  { es: 'Flujo de trabajo', en: 'Workflow', items: [
-    { id: 'flujo-descubrimiento', es: 'Explorar y aclarar', en: 'Explore and clarify' },
-    { id: 'flujo-contratos', es: 'Especificar y planificar', en: 'Specify and plan' },
-    { id: 'flujo-ejecucion', es: 'Implementar y verificar', en: 'Implement and verify' },
-    { id: 'quality-gates', es: 'Checks y evidencia', en: 'Checks and evidence' },
-  ] },
-  { es: 'Perfiles e integraciones', en: 'Profiles and integrations', items: [
-    { id: 'perfiles-intro', es: 'Cómo usar los perfiles', en: 'Using profiles' },
-    { id: 'perfiles-catalogo', es: 'Catálogo de perfiles', en: 'Profile catalog' },
-    { id: 'adaptadores-agentes', es: 'Configurar tu agente', en: 'Configure your agent' },
-    { id: 'antigravity-plugin', es: 'Plugin de Antigravity', en: 'Antigravity plugin' },
-  ] },
-  { es: 'Controles de ingeniería', en: 'Engineering controls', items: [
-    { id: 'anti-slop', es: 'Calidad de código e interfaz', en: 'Code and interface quality' },
-    { id: 'gobernanza-seguridad', es: 'Guardian y atestación', en: 'Guardian and attestation' },
-    { id: 'manifest-lock', es: 'Concurrencia entre agentes', en: 'Agent concurrency' },
-  ] },
-  { es: 'Mantenimiento', en: 'Maintenance', items: [
-    { id: 'mantenimiento', es: 'Actualizar una instalación', en: 'Update an installation' },
-    { id: 'recuperacion', es: 'Resolver problemas', en: 'Troubleshooting' },
-  ] },
+export interface DocsNavGroup {
+  id: string;
+  labelKey: string;
+  items: Array<{ href: string; key: string }>;
+}
+
+export const docsNavigation: DocsNavGroup[] = [
+  {
+    id: 'getting-started',
+    labelKey: 'docs.group.start',
+    items: [
+      { href: '#instalacion', key: 'docs.nav.install' },
+      { href: '#quickstart', key: 'docs.nav.quickstart' }
+    ]
+  },
+  {
+    id: 'architecture',
+    labelKey: 'docs.group.arch',
+    items: [
+      { href: '#estructura', key: 'docs.nav.structure' },
+      { href: '#arquetipos', key: 'docs.nav.archetypes' },
+      { href: '#constitucion', key: 'docs.nav.constitution' }
+    ]
+  },
+  {
+    id: 'workflow-evidence',
+    labelKey: 'docs.group.flow',
+    items: [
+      { href: '#flujo', key: 'docs.nav.workflow' },
+      { href: '#quality-gates', key: 'docs.nav.gates' }
+    ]
+  },
+  {
+    id: 'engines-010',
+    labelKey: 'docs.group.engines',
+    items: [{ href: '#motores-010', key: 'docs.nav.engines' }]
+  },
+  {
+    id: 'profile-agents',
+    labelKey: 'docs.group.agents',
+    items: [
+      { href: '#perfil-contratos', key: 'docs.nav.profile' },
+      { href: '#adaptadores-agentes', key: 'docs.nav.adapters' }
+    ]
+  },
+  {
+    id: 'maintenance',
+    labelKey: 'docs.group.ops',
+    items: [
+      { href: '#mantenimiento', key: 'docs.nav.maintenance' },
+      { href: '#recuperacion', key: 'docs.nav.recovery' }
+    ]
+  }
 ];

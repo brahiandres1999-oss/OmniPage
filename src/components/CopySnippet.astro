@@ -1,6 +1,7 @@
 ---
 import { installCommand } from '../data/omnispec';
 import { Button } from './ui/button';
+import Icon from './Icon.astro';
 interface Props { command?: string; id?: string; prefix?: string; }
 const { command = installCommand, id, prefix = '$' } = Astro.props;
 ---
@@ -8,13 +9,8 @@ const { command = installCommand, id, prefix = '$' } = Astro.props;
   <div class="command-row">
     <pre tabindex="0" role="region" aria-label="Comando completo" data-i18n-aria="copy.region"><span class="command-prefix" aria-hidden="true">{prefix} </span><code data-copy-text>{command}</code></pre>
     <Button variant="ghost" size="sm" className="copy-button" data-copy-button="" aria-label="Copiar comando" data-i18n-aria="copy.aria">
-      <svg class="copy-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-        <rect x="8" y="8" width="12" height="12" rx="2"/>
-        <path d="M16 8V4H4v12h4"/>
-      </svg>
-      <svg class="check-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
+      <Icon name="copy" size={16} class="copy-icon" />
+      <Icon name="circle-check" size={16} class="check-icon" />
       <span data-copy-label data-i18n="copy.copy">Copiar</span>
     </Button>
   </div>

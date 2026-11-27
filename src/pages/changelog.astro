@@ -3,64 +3,101 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import releases from '../data/releases.json';
-import { omniSpecRelease } from '../data/omnispec';
 import { translations } from '../i18n/translations';
-const t=translations.es;
-const main=releases.filter(r=>r.version==='v'+omniSpecRelease.version||r.version==='v'+omniSpecRelease.stableVersion);
-const history=releases.filter(r=>!main.includes(r));
-const date=(value:string,lang:string)=>new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+import releasesData from '../data/releases.json';
+
+const t = translations.es;
+const tEn = translations.en;
+const npmUrl = 'https://www.npmjs.com/package/omni-spec';
+const repoUrl = 'https://github.com/brahiandres1999-oss/omni-spec/releases';
 ---
-<Layout title="Novedades — OmniSpec" titleEn="Releases — OmniSpec" description="Versiones publicadas de OmniSpec: canales preview y latest, fechas y notas originales." descriptionEn="Published OmniSpec versions: preview and latest channels, dates and original release notes.">
-<Navbar/>
-<main id="main-content" tabindex="-1" class="page-shell">
- <header class="page-heading">
-  <p class="eyebrow" data-i18n="releases.eyebrow">{t['releases.eyebrow']}</p>
-  <h1 data-i18n="releases.title">{t['releases.title']}</h1>
-  <p class="body-copy" data-i18n="releases.intro">{t['releases.intro']}</p>
-  <div class="release-channels">
-   <span><strong><span data-locale="es">Canal oficial:</span><span data-locale="en" hidden>Official channel:</span></strong> latest ({omniSpecRelease.stableVersion})</span>
-   <span><strong>Zero dependencies:</strong> Node.js ≥22.19 & Bun 1.1+</span>
-  </div>
- </header>
- <div class="release-list" id="changelog-timeline">
- {main.map(release=><article class="release-entry" id={release.version}>
-  <div class="release-meta">
-   <Icon name={release.preview?'branch':'tag'} size={22}/>
-   <span class="release-badge" data-i18n={release.preview?'releases.preview':'releases.stable'}>{t[release.preview?'releases.preview':'releases.stable']}</span>
-   {(['es','en'] as const).map(lang=><time datetime={release.date} data-locale={lang} hidden={lang==='en'}>{date(release.date,lang)}</time>)}
-  </div>
-  <div>
-   <h2>{release.version}</h2>
-   {(['es','en'] as const).map(lang=><div data-locale={lang} hidden={lang==='en'}>
-    {release.title && <h3>{release.title[lang]}</h3>}
-    {release.description && <p class="body-copy">{release.description[lang]}</p>}
-    {release.highlights && <ul class="release-highlights">
-     {release.highlights[lang].map((h:string)=>{
-      const parts = h.split(': ');
-      return <li><strong>{parts[0]}:</strong> {parts.slice(1).join(': ')}</li>;
-     })}
-    </ul>}
-   </div>)}
-   <a href={release.url} class="quiet-link" target="_blank" rel="noopener noreferrer"><span data-i18n="releases.read">{t['releases.read']}</span><Icon name="arrow" size={17}/></a>
-  </div>
- </article>)}
- <section class="history-list">
-  <h2 data-i18n="releases.history">{t['releases.history']}</h2>
-  {history.map(release=><a href={release.url} class="history-entry" target="_blank" rel="noopener noreferrer">
-   <span class="history-entry-title">
-    <Icon name={release.preview?'branch':'tag'} size={16}/>
-    {release.version}
-    {release.preview && <span class="release-badge">Preview</span>}
-   </span>
-   {(['es','en'] as const).map(lang=><time datetime={release.date} class="history-entry-time" data-locale={lang} hidden={lang==='en'}>{date(release.date,lang)}</time>)}
-   {release.description && (['es','en'] as const).map(lang=><p class="history-entry-desc" data-locale={lang} hidden={lang==='en'}>{release.description[lang]}</p>)}
-  </a>)}
- </section>
- <p class="release-source-note" data-locale="es">Publicado oficialmente en el canal npm <code>latest</code> y GitHub Releases. Compatible con Node.js y Bun. Las especificaciones y el historial de cambios permanecen inmutables en tu repositorio.</p>
- <p class="release-source-note" data-locale="en" hidden>Officially published on the npm <code>latest</code> channel and GitHub Releases. Compatible with Node.js and Bun. Specifications and change history remain immutable in your repository.</p>
- <a href="https://github.com/brahiandres1999-oss/omni-spec/releases" class="quiet-link" data-i18n="releases.all" target="_blank" rel="noopener noreferrer">{t['releases.all']}</a>
- </div>
-</main>
-<Footer/>
+<Layout title={t['meta.changelog.title']} titleEn={tEn['meta.changelog.title']} description={t['meta.changelog.description']} descriptionEn={tEn['meta.changelog.description']}>
+  <Navbar />
+  <main id="main" tabindex="-1" class="changelog-shell">
+    <header class="page-heading">
+      <h1 data-i18n="releases.title">{t['releases.title']}</h1>
+      <p class="lead-copy" data-i18n="releases.subtitle">{t['releases.subtitle']}</p>
+      <div class="release-channels">
+        <span><strong data-i18n="releases.channel.latest">{t['releases.channel.latest']}</strong>: <code>0.10.0</code></span>
+        <span><strong data-i18n="releases.channel.upcoming">{t['releases.channel.upcoming']}</strong>: <code>0.10.1</code></span>
+        <a class="underline underline-offset-4" href={npmUrl} target="_blank" rel="noreferrer" data-i18n="releases.npmLink">{t['releases.npmLink']}</a>
+        <a class="underline underline-offset-4" href={repoUrl} target="_blank" rel="noreferrer" data-i18n="releases.repoLink">{t['releases.repoLink']}</a>
+      </div>
+    </header>
+
+    <section aria-label="Releases">
+      <article class="release-entry">
+        <div class="release-meta">
+          <div class="release-meta-row">
+            <Icon name="branch" size={16} />
+            <span class="o-badge" data-i18n="releases.channel.upcoming">{t['releases.channel.upcoming']}</span>
+          </div>
+          <code class="text-xs text-[rgb(var(--text-tertiary))]">main → v0.10.1</code>
+        </div>
+        <div>
+          <h2>v{releasesData.upcoming.version}</h2>
+          <div data-locale="es">
+            <h3>{releasesData.upcoming.es.title}</h3>
+            <p class="body-copy">{releasesData.upcoming.es.summary}</p>
+          </div>
+          <div data-locale="en" hidden>
+            <h3>{releasesData.upcoming.en.title}</h3>
+            <p class="body-copy">{releasesData.upcoming.en.summary}</p>
+          </div>
+        </div>
+      </article>
+
+      {releasesData.releases.map((rel) => (
+        <article class="release-entry">
+          <div class="release-meta">
+            <div class="release-meta-row">
+              <Icon name="tag" size={16} />
+              <span class={`o-badge ${rel.channel === 'latest' ? 'o-badge-accent' : ''}`} data-i18n={rel.channel === 'latest' ? 'releases.channel.latest' : 'releases.channel.previous'}>
+                {rel.channel === 'latest' ? t['releases.channel.latest'] : t['releases.channel.previous']}
+              </span>
+            </div>
+            <time datetime={rel.date}>{rel.date}</time>
+            <code>{rel.tag}</code>
+          </div>
+
+          <div>
+            <h2>v{rel.version}</h2>
+            <div data-locale="es">
+              <h3>{rel.es.title}</h3>
+              <p class="body-copy">{rel.es.summary}</p>
+              <ul class="release-highlights">
+                {rel.es.highlights.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+            <div data-locale="en" hidden>
+              <h3>{rel.en.title}</h3>
+              <p class="body-copy">{rel.en.summary}</p>
+              <ul class="release-highlights">
+                {rel.en.highlights.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="history-list">
+      <h2 data-i18n="releases.historyTitle">{t['releases.historyTitle']}</h2>
+      {releasesData.history.map((item) => (
+        <article class="history-entry">
+          <span class="history-entry-title">
+            <Icon name="tag" size={16} />
+            <code>{item.tag}</code>
+            <span data-locale="es">{item.es.title}</span>
+            <span data-locale="en" hidden>{item.en.title}</span>
+          </span>
+          <time class="history-entry-time" datetime={item.date}>{item.date}</time>
+          <p class="history-entry-desc" data-locale="es">{item.es.note}</p>
+          <p class="history-entry-desc" data-locale="en" hidden>{item.en.note}</p>
+        </article>
+      ))}
+      <p class="release-source-note" data-i18n="footer.note">{t['footer.note']}</p>
+    </section>
+  </main>
+  <Footer />
 </Layout>

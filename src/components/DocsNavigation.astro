@@ -1,19 +1,17 @@
 ---
 import { docsNavigation } from '../data/docs-navigation';
 import { translations } from '../i18n/translations';
+
+const t = translations.es;
 ---
-<nav aria-label={translations.es['docs.nav']} data-i18n-aria="docs.nav" class="docs-nav-groups">
-  {docsNavigation.map(group => (
+<nav class="docs-nav-groups" aria-label={t['docs.nav']} data-i18n-aria="docs.nav">
+  {docsNavigation.map((group) => (
     <div class="nav-category-group">
-      <p class="nav-category-title">
-        <span data-locale="es">{group.es}</span>
-        <span data-locale="en" hidden>{group.en}</span>
-      </p>
+      <p class="nav-category-title" data-i18n={group.labelKey}>{t[group.labelKey]}</p>
       <div class="nav-category-links">
-        {group.items.map(item => (
-          <a href={'#' + item.id} class="nav-link">
-            <span data-locale="es">{item.es}</span>
-            <span data-locale="en" hidden>{item.en}</span>
+        {group.items.map((item) => (
+          <a href={item.href} class="nav-link" data-i18n={item.key}>
+            {t[item.key]}
           </a>
         ))}
       </div>
