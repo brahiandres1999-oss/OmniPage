@@ -1,98 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
   <defs>
-    <!-- Materials -->
-    <linearGradient id="omni-steel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60A5FA"/>
-      <stop offset="40%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
+    <linearGradient id="omni-plinth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34322E"/>
+      <stop offset="100%" stop-color="#1F1E1B"/>
     </linearGradient>
-
-    <linearGradient id="omni-copper" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FBBF24"/>
-      <stop offset="40%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#B45309"/>
+    <linearGradient id="omni-feat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#68A8FF"/>
+      <stop offset="100%" stop-color="#2D6BE0"/>
     </linearGradient>
-
-    <linearGradient id="omni-sage" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4ADE80"/>
-      <stop offset="40%" stop-color="#22C55E"/>
-      <stop offset="100%" stop-color="#15803D"/>
+    <linearGradient id="omni-bug" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2C166"/>
+      <stop offset="100%" stop-color="#CE8B24"/>
     </linearGradient>
-
-    <linearGradient id="omni-titanium" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#94A3B8"/>
+    <linearGradient id="omni-tech" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#62C79E"/>
+      <stop offset="100%" stop-color="#187052"/>
     </linearGradient>
-
-    <!-- Base Plinth Foundation Gradient: Obsidian Titanium -->
-    <linearGradient id="omni-plinth-top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#334155"/>
-      <stop offset="50%" stop-color="#1E293B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="omni-rfc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8E4DA"/>
+      <stop offset="100%" stop-color="#AAA497"/>
     </linearGradient>
-
-    <!-- Bevel Rim for high contrast against dark & light taskbars -->
-    <linearGradient id="omni-plinth-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#94A3B8"/>
-      <stop offset="50%" stop-color="#64748B"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-
-    <!-- Ambient Glow beneath the jewel -->
-    <radialGradient id="omni-jewel-glow" cx="0" cy="-2" r="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Multi-stage drop shadow for deep Windows 11 elevation -->
-    <filter id="omni-elevation" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.80"/>
-      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
   </defs>
 
-  <!-- Centered and maximized to fill the full icon canvas (optical presence = 100%) -->
-  <g transform="translate(128, 126) scale(1.78)" filter="url(#omni-elevation)">
-    <!-- Base Plinth Structure -->
-    <polygon points="0,-22 68,17 0,56 -68,17" fill="url(#omni-plinth-top)" stroke="url(#omni-plinth-rim)" stroke-width="1.6"/>
-    <polygon points="-68,17 0,56 0,66 -68,27" fill="#131B27" stroke="#253243" stroke-width="1.1"/>
-    <polygon points="0,56 68,17 68,27 0,66" fill="#0A0F17" stroke="#253243" stroke-width="1.1"/>
+  <!-- Plinth Foundation -->
+  <polygon points="128,70 242.32,136 128,202 13.68,136" fill="url(#omni-plinth)" stroke="#767168" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="13.68,136 128,202 128,216 13.68,150" fill="#1B1A17" stroke="#4D4A44" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="242.32,136 128,202 128,216 242.32,150" fill="#11100E" stroke="#4D4A44" stroke-width="1.4" stroke-linejoin="round"/>
 
-    <!-- Subtle Ambient Core Warmth -->
-    <circle cx="0" cy="-2" r="28" fill="url(#omni-jewel-glow)"/>
+  <!-- 1. FEATURE (Top - Cobalt) -->
+  <polygon points="86.43,86 128,110 128,128 86.43,104" fill="#2359C2" stroke="#184196" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="169.57,86 128,110 128,128 169.57,104" fill="#184196" stroke="#123173" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="128,62 169.57,86 128,110 86.43,86" fill="url(#omni-feat)" stroke="#9EC5FF" stroke-width="1.4" stroke-linejoin="round"/>
 
-    <!-- 1. FEATURE / Steel Cobalt Quadrant (Top) -->
-    <g transform="translate(0, -22)">
-      <polygon points="0,-40 32,-21 0,-2 -32,-21" fill="url(#omni-steel)" stroke="#BFDBFE" stroke-width="1.2"/>
-      <polygon points="-32,-21 0,-2 0,8 -32,-11" fill="#2563EB" opacity="0.95"/>
-      <polygon points="0,-2 32,-21 32,-11 0,8" fill="#1D4ED8" opacity="0.95"/>
-    </g>
+  <!-- 4. RFC / ADR (Left - Warm Titanium) -->
+  <polygon points="34.47,116 76.04,140 76.04,158 34.47,134" fill="#7D786E" stroke="#5A564F" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="117.61,116 76.04,140 76.04,158 117.61,134" fill="#5A564F" stroke="#44413B" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="76.04,92 117.61,116 76.04,140 34.47,116" fill="url(#omni-rfc)" stroke="#F3F1EC" stroke-width="1.4" stroke-linejoin="round"/>
 
-    <!-- 2. BUGFIX / Warm Amber Copper Quadrant (Right) -->
-    <g transform="translate(30, -5)">
-      <polygon points="0,-28 28,-10 0,8 -28,-10" fill="url(#omni-copper)" stroke="#FDE68A" stroke-width="1.2"/>
-      <polygon points="-28,-10 0,8 0,17 -28,-1" fill="#D97706" opacity="0.95"/>
-      <polygon points="0,8 28,-10 28,-1 0,17" fill="#B45309" opacity="0.95"/>
-    </g>
+  <!-- 2. BUGFIX (Right - Warm Amber) -->
+  <polygon points="138.39,116 179.96,140 179.96,158 138.39,134" fill="#B27216" stroke="#8C560D" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="221.53,116 179.96,140 179.96,158 221.53,134" fill="#8C560D" stroke="#6E4209" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="179.96,92 221.53,116 179.96,140 138.39,116" fill="url(#omni-bug)" stroke="#FCE1A6" stroke-width="1.4" stroke-linejoin="round"/>
 
-    <!-- 3. TECH DEBT / Sage Mint Quadrant (Bottom) -->
-    <g transform="translate(0, 12)">
-      <polygon points="0,-16 28,1 0,18 -28,1" fill="url(#omni-sage)" stroke="#BBF7D0" stroke-width="1.2"/>
-      <polygon points="-28,1 0,18 0,25 -28,8" fill="#16A34A" opacity="0.95"/>
-      <polygon points="0,18 28,1 28,8 0,25" fill="#15803D" opacity="0.95"/>
-    </g>
+  <!-- Central Verification Gate + Diamond Core -->
+  <polygon points="102.02,114 128,129 128,149 102.02,134" fill="#171614" stroke="#4D4A44" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="153.98,114 128,129 128,149 153.98,134" fill="#0F0E0D" stroke="#4D4A44" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="128,99 153.98,114 128,129 102.02,114" fill="#1A1917" stroke="#D99834" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="128,102 143.59,111 128,120 112.41,111" fill="#F2C166" stroke="#FFF4D6" stroke-width="1" stroke-linejoin="round"/>
 
-    <!-- 4. RFC / ADR / Titanium Slate Quadrant (Left) -->
-    <g transform="translate(-30, -5)">
-      <polygon points="0,-28 28,-10 0,8 -28,-10" fill="url(#omni-titanium)" stroke="#FFFFFF" stroke-width="1.2"/>
-      <polygon points="-28,-10 0,8 0,17 -28,-1" fill="#64748B" opacity="0.95"/>
-      <polygon points="0,8 28,-10 28,-1 0,17" fill="#475569" opacity="0.95"/>
-    </g>
-
-    <!-- Central Gate Aperture & Brilliant Jewel -->
-    <polygon points="0,-12 18,-2 0,8 -18,-2" fill="#0B1017" stroke="#F59E0B" stroke-width="2"/>
-    <circle cx="0" cy="-2" r="5" fill="#F59E0B"/>
-    <circle cx="0" cy="-2" r="2.2" fill="#FFFFFF"/>
-  </g>
+  <!-- 3. TECH DEBT (Bottom - Mineral Emerald/Pine) -->
+  <polygon points="86.43,146 128,170 128,188 86.43,164" fill="#18634B" stroke="#114B38" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="169.57,146 128,170 128,188 169.57,164" fill="#114B38" stroke="#0C3628" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="128,122 169.57,146 128,170 86.43,146" fill="url(#omni-tech)" stroke="#A7E8CC" stroke-width="1.4" stroke-linejoin="round"/>
 </svg>

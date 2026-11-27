@@ -167,6 +167,18 @@ test('English routes contain translated HTML, localized prefixes and reciprocal 
   }
 });
 
+test('brand SVG assets exist in dist, remain self-contained and match isometric geometry rules', () => {
+  for (const svgPath of ['dist/assets/omni-spec-icon.svg', 'dist/favicon.svg']) {
+    assert.ok(existsSync(svgPath), `missing built brand asset ${svgPath}`);
+    const svg = readFileSync(svgPath, 'utf8');
+    assert.ok(svg.includes('viewBox="0 0 256 256"'), `${svgPath}: expected viewBox="0 0 256 256"`);
+    assert.ok(!/<script/i.test(svg), `${svgPath}: SVG must not embed <script>`);
+    assert.ok(!svg.includes('feDropShadow'), `${svgPath}: SVG must avoid clipped feDropShadow filters`);
+    const withoutXmlns = svg.replace('http://www.w3.org/2000/svg', '');
+    assert.ok(!/https?:\/\//i.test(withoutXmlns), `${svgPath}: SVG must not reference external URLs`);
+  }
+});
+
 test('social previews and fonts are local, and sitemap describes all language routes cleanly', () => {
   for (const [route, html] of pages) {
     const $ = load(html);

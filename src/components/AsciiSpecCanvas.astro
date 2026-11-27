@@ -167,15 +167,21 @@ import Icon from './Icon.astro';
   let activeController: CanvasController | null = null;
 
   /**
-   * Dibuja la geometría del logo OmniSpec (fiel al omni-spec-icon.svg) sobre un
-   * canvas 2D usando colores sampler: canal rojo = región, canal verde = sombreado
+   * Dibuja la geometría isométrica exacta a 30° del emblema Mineral Prism (`omni-spec-icon.svg`)
+   * sobre un canvas 2D usando colores sampler: canal rojo = región, canal verde = sombreado
    * (1 = cara superior, 2 = cara lateral).
    */
   function drawLogoGeometry(ctx: CanvasRenderingContext2D, size: number): void {
-    const s = size / 256;
+    const s = (size / 256) * 0.6;
+    const S3 = Math.sqrt(3) / 2;
     ctx.save();
+    ctx.translate(size / 2, size / 2);
     ctx.scale(s, s);
-    ctx.translate(128, 128);
+
+    const iso = (u: number, v: number, w: number): [number, number] => [
+      (u - v) * S3,
+      (u + v) * 0.5 - w + 8,
+    ];
 
     const face = (points: [number, number][], region: RegionId, shade: 1 | 2): void => {
       ctx.fillStyle = `rgb(${REGION_CODE[region] * 26},${shade * 128},0)`;
@@ -188,26 +194,34 @@ import Icon from './Icon.astro';
       ctx.fill();
     };
 
-    const isoCube = (cx: number, cy: number, w: number, h: number, d: number, region: RegionId): void => {
-      face([[cx, cy - h], [cx + w, cy], [cx, cy + h], [cx - w, cy]], region, 1);
-      face([[cx - w, cy], [cx, cy + h], [cx, cy + h + d], [cx - w, cy + d]], region, 2);
-      face([[cx, cy + h], [cx + w, cy], [cx + w, cy + d], [cx, cy + h + d]], region, 2);
+    const isoPrism = (
+      u0: number,
+      u1: number,
+      v0: number,
+      v1: number,
+      w0: number,
+      w1: number,
+      region: RegionId
+    ): void => {
+      face([iso(u0, v1, w1), iso(u1, v1, w1), iso(u1, v1, w0), iso(u0, v1, w0)], region, 2);
+      face([iso(u1, v0, w1), iso(u1, v1, w1), iso(u1, v1, w0), iso(u1, v0, w0)], region, 2);
+      face([iso(u0, v0, w1), iso(u1, v0, w1), iso(u1, v1, w1), iso(u0, v1, w1)], region, 1);
     };
 
     // Plinto base isométrico (Constitución)
-    face([[0, -22], [68, 17], [0, 56], [-68, 17]], 'plinth', 1);
-    face([[-68, 17], [0, 56], [0, 66], [-68, 27]], 'plinth', 2);
-    face([[0, 56], [68, 17], [68, 27], [0, 66]], 'plinth', 2);
+    isoPrism(-66, 66, -66, 66, -14, 0, 'plinth');
 
-    // 4 cuadrantes de arquetipos: FEATURE, BUGFIX, TECH DEBT, RFC/ADR.
-    isoCube(0, -22, 32, 19, 10, 'feature');
-    isoCube(30, -5, 28, 18, 9, 'bugfix');
-    isoCube(0, 12, 28, 17, 7, 'techdebt');
-    isoCube(-30, -5, 28, 18, 9, 'rfc');
+    // Cuadrantes superiores y laterales congruentes: FEATURE, RFC/ADR y BUGFIX.
+    isoPrism(-54, -6, -54, -6, 2, 20, 'feature');
+    isoPrism(-54, -6, 6, 54, 2, 20, 'rfc');
+    isoPrism(6, 54, -54, -6, 2, 20, 'bugfix');
 
-    // Compuerta central y joya focal
-    face([[0, -12], [18, -2], [0, 8], [-18, -2]], 'gate', 1);
-    face([[0, -8], [12, -2], [0, 4], [-12, -2]], 'jewel', 1);
+    // Compuerta central y joya focal (pintadas antes de techdebt para respetar orden isométrico)
+    isoPrism(-15, 15, -15, 15, 2, 22, 'gate');
+    isoPrism(-9, 9, -9, 9, 22, 25, 'jewel');
+
+    // Cuadrante inferior en primer plano: TECH DEBT
+    isoPrism(6, 54, 6, 54, 2, 20, 'techdebt');
 
     ctx.restore();
   }
