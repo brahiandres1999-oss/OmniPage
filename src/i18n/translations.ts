@@ -26,7 +26,7 @@ export const translations: Record<Language, Record<string, string>> = {
 
     'hero.title.a': 'Menos burocracia.',
     'hero.title.b': 'Más ingeniería verificable.',
-    'hero.lead': 'Motor agéntico que convierte la intención del usuario en contratos proporcionales FIT v2, diseño limpio validado y evidencia real ejecutada — en Antigravity, Claude Code, Cursor, OpenCode y cinco agentes más.',
+    'hero.lead': 'Alinea a tu agente antes de tocar código. OmniSpec conserva el contexto del proyecto, acota el alcance de cada cambio y respalda con pruebas lo que se implementó.',
     'hero.cta.primary': 'Empezar ahora',
     'hero.cta.docs': 'Leer documentación',
     'hero.cta.changelog': 'Ver v0.10.0',
@@ -83,7 +83,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'faq.lead': 'Respuestas directas sobre cómo funciona OmniSpec 0.10.0 en repositorios reales.',
 
     'docs.nav': 'Navegación de documentación',
-    'docs.title': 'Documentación oficial v0.10.0',
+    'docs.title': 'Documentación oficial',
     'docs.subtitle': 'Referencia completa y actualizada del motor OmniSpec: instalación de huella cero, rutas proporcionales FIT v2, Omni-Design, cartografía AST en SQLite, servidor MCP de 7 herramientas y mantenimiento.',
     'docs.source': 'Código fuente en GitHub ↗',
     'docs.shortcuts.1.title': 'Plugin de huella cero',
@@ -159,7 +159,7 @@ export const translations: Record<Language, Record<string, string>> = {
 
     'hero.title.a': 'Less ceremony.',
     'hero.title.b': 'More verifiable engineering.',
-    'hero.lead': 'An agentic engine turning user intent into proportional FIT v2 contracts, verified UI design and executed proof — across Antigravity, Claude Code, Cursor, OpenCode and five more hosts.',
+    'hero.lead': 'Align your coding agent before it edits a line. OmniSpec keeps project context intact, scopes every change and backs what shipped with real proof.',
     'hero.cta.primary': 'Get started',
     'hero.cta.docs': 'Read docs',
     'hero.cta.changelog': 'See v0.10.0',
@@ -216,8 +216,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'faq.lead': 'Direct answers about how OmniSpec 0.10.0 works inside real repositories.',
 
     'docs.nav': 'Documentation navigation',
-    'docs.title': 'Official Documentation v0.10.0',
-    'docs.subtitle': 'Complete, up-to-date OmniSpec 0.10.0 reference: zero-footprint plugin install, FIT v2 proportional routes, Omni-Design, SQLite AST cartography, 7-tool MCP server and maintenance.',
+    'docs.title': 'Official Documentation',
+    'docs.subtitle': 'Complete, up-to-date OmniSpec reference: zero-footprint plugin install, FIT v2 proportional routes, Omni-Design, SQLite AST cartography, 7-tool MCP server and maintenance.',
     'docs.source': 'Source on GitHub ↗',
     'docs.shortcuts.1.title': 'Zero-footprint plugin',
     'docs.shortcuts.1.body': 'Install ~180 KB globally without cluttering project directories.',

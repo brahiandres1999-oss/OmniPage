@@ -13,23 +13,27 @@ const links = [
 ---
 <header class="site-header">
   <div class="page-shell header-row">
-    <a class="brand" href={base + '/'} aria-label={t['nav.home']} data-i18n-aria="nav.home">
-      <img src={base + '/assets/omni-spec-icon.svg'} width="32" height="32" alt="" />
-      <span>OmniSpec</span>
-    </a>
-    <nav class="desktop-nav" aria-label={t['nav.label']} data-i18n-aria="nav.label">
-      {links.map(link => (
-        <a href={link.href} data-i18n={link.key} aria-current={current === link.href.replace(/\/$/, '') ? 'page' : undefined}>
-          {t[link.key]}
-        </a>
-      ))}
-    </nav>
-    <div class="header-actions">
-      <Button variant="outline" size="sm" id="nav-cmdk-btn" type="button" aria-label={t['cmdk.triggerAria']} data-i18n-aria="cmdk.triggerAria">
+    <div class="header-left">
+      <a class="brand" href={base + '/'} aria-label={t['nav.home']} data-i18n-aria="nav.home">
+        <img src={base + '/assets/omni-spec-icon.svg'} width="32" height="32" alt="" />
+        <span>OmniSpec</span>
+      </a>
+      <nav class="desktop-nav" aria-label={t['nav.label']} data-i18n-aria="nav.label">
+        {links.map(link => (
+          <a href={link.href} data-i18n={link.key} aria-current={current === link.href.replace(/\/$/, '') ? 'page' : undefined}>
+            {t[link.key]}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <Button variant="outline" size="sm" id="nav-cmdk-btn" className="header-search-btn" type="button" aria-label={t['cmdk.triggerAria']} data-i18n-aria="cmdk.triggerAria">
+      <span class="cmdk-trigger-lead">
         <Icon name="search" size={16} />
         <span class="cmdk-trigger-label" data-i18n="cmdk.trigger">{t['cmdk.trigger']}</span>
-        <kbd class="cmdk-trigger-kbd">⌘K</kbd>
-      </Button>
+      </span>
+      <kbd class="cmdk-trigger-kbd">⌘K</kbd>
+    </Button>
+    <div class="header-actions">
       <Button variant="ghost" size="icon" className="icon-button language-button" id="lang-toggle-btn" type="button" aria-label="EN - Cambiar idioma a inglés">EN</Button>
       <Button variant="ghost" size="icon" className="icon-button" id="theme-toggle-btn" type="button" aria-label="Usar tema claro">
         <Icon name="sun" size={18} class="theme-sun" />

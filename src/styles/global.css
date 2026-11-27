@@ -26,6 +26,7 @@
     --accent-emerald: 36 106 52;
     --accent-amber: 143 91 20;
     --accent-rose: 166 36 62;
+    --accent-blue: 37 99 235;
     --code-bg: #e8e4dc;
     --code-border: rgb(26 25 23 / 0.14);
     --scrollbar-thumb: #9e998e;
@@ -60,6 +61,7 @@
     --accent-emerald: 114 203 123;
     --accent-amber: 226 172 84;
     --accent-rose: 238 119 139;
+    --accent-blue: 96 165 250;
     --code-bg: #1b1a18;
     --code-border: rgb(236 234 228 / 0.14);
     --scrollbar-thumb: #6b6861;
@@ -280,10 +282,18 @@
 
 .header-row {
   height: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-left {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.5rem;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -302,7 +312,7 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .desktop-nav a {
@@ -314,6 +324,7 @@
   color: rgb(var(--text-secondary));
   font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
   transition-property: color;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
@@ -331,10 +342,26 @@
   border-block-end: 2px solid rgb(var(--accent));
 }
 
+.header-search-btn {
+  justify-self: center;
+  justify-content: space-between;
+  width: min(100%, 14.5rem);
+  min-width: 0;
+  padding-inline: 0.75rem;
+}
+
+.cmdk-trigger-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .cmdk-trigger-kbd {
@@ -1112,7 +1139,15 @@ dialog#cmdk-dialog::backdrop {
   .action-primary:active, .o-btn-outline:active, .o-pill:active, .copy-button:active { transform: scale(0.96); }
 }
 
+@media (max-width: 1080px) {
+  .header-left { gap: 1.1rem; }
+  .desktop-nav { gap: 1.05rem; }
+}
+
 @media (max-width: 900px) {
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .header-left { margin-inline-end: auto; flex-shrink: 0; }
+  .header-search-btn { width: auto; flex-shrink: 0; justify-content: center; }
   .desktop-nav { display: none; }
   .mobile-nav { display: block; }
   .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -1143,6 +1178,12 @@ dialog#cmdk-dialog::backdrop {
   .docs-shortcuts { grid-template-columns: 1fr; }
   .docs-shortcuts a > .kubai-icon:first-child { margin-inline-end: 0; margin-bottom: 0; }
   .cmdk-trigger-label, .cmdk-trigger-kbd { display: none; }
+  .brand { gap: 0.45rem; font-size: 1rem; }
+  .brand img { width: 26px; height: 26px; }
+  .header-search-btn { padding-inline: 0.55rem; }
+  .header-actions { gap: 0.2rem; }
+  .icon-button { width: 2.15rem; height: 2.15rem; }
+  .mobile-nav summary { padding-inline: 0.55rem; font-size: 0.8125rem; }
   .command-row { padding: 0.4rem 0.45rem 0.4rem 0.7rem; gap: 0.45rem; }
   .command-row pre { font-size: 0.78125rem; }
   .copy-button { padding: 0.3rem 0.55rem; }

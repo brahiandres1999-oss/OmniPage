@@ -33,7 +33,6 @@ const marqueeAgents = [
         </div>
         <div class="hero-actions">
           <a href="#empezar" class="action-primary" data-i18n="hero.cta.primary">{t['hero.cta.primary']}</a>
-          <a href={base + '/docs/'} class="quiet-link" data-i18n="hero.cta.docs">{t['hero.cta.docs']}</a>
           <a href={base + '/changelog/'} class="quiet-link" data-i18n="hero.cta.changelog">{t['hero.cta.changelog']}</a>
         </div>
         <p class="hero-requirements">OmniSpec v0.10.0 · Node.js &ge; 20 / Bun &ge; 1.2 · --agent plugin (~180 KB)</p>
@@ -86,7 +85,7 @@ const marqueeAgents = [
   const TOOLTIP_COPY: Record<'es' | 'en', Record<AnatomyLayer, { label: string; accent: string }>> = {
     es: {
       plinth: { label: 'Base · CONSTITUTION.md + memory.db', accent: '--text-secondary' },
-      feature: { label: 'Feature · spec.md + plan.md (FIT v2)', accent: '--accent' },
+      feature: { label: 'Feature · spec.md + plan.md (FIT v2)', accent: '--accent-blue' },
       bugfix: { label: 'Bugfix · hipótesis + test de regresión', accent: '--accent-amber' },
       techdebt: { label: 'Techdebt · blast-radius AST (~55 ms)', accent: '--accent-emerald' },
       rfc: { label: 'RFC · riesgos y decisión arquitectónica', accent: '--text-secondary' },
@@ -94,7 +93,7 @@ const marqueeAgents = [
     },
     en: {
       plinth: { label: 'Base · CONSTITUTION.md + memory.db', accent: '--text-secondary' },
-      feature: { label: 'Feature · spec.md + plan.md (FIT v2)', accent: '--accent' },
+      feature: { label: 'Feature · spec.md + plan.md (FIT v2)', accent: '--accent-blue' },
       bugfix: { label: 'Bugfix · root cause + regression test', accent: '--accent-amber' },
       techdebt: { label: 'Techdebt · AST blast-radius (~55 ms)', accent: '--accent-emerald' },
       rfc: { label: 'RFC · trade-offs & architecture decision', accent: '--text-secondary' },
